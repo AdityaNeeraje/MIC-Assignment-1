@@ -46,7 +46,7 @@ class NoisePriorType(Enum):
     RICIAN = 2
 ALPHA = 1
 SIGMA = 1
-STEP = 0.1
+STEP = 0.004
 
 
 def rrmse(true_image, predicted_image):
@@ -63,7 +63,7 @@ def prior_3(current_image, gamma=0.1):
     abs_current_image = np.abs(current_image)
     return abs_current_image*gamma-gamma**2*np.log(1 + abs_current_image/gamma), (gamma-gamma**2/(gamma + abs_current_image))*np.sign(current_image)
 
-def apply_prior(orig_image, prior_type, alpha=1):
+def apply_prior(orig_image, prior_type, alpha=ALPHA):
     shifted_imgs = np.stack([
         np.roll(orig_image, 1, axis=0),
         np.roll(orig_image, -1, axis=0),
@@ -85,18 +85,15 @@ def apply_prior(orig_image, prior_type, alpha=1):
 
 def apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=ALPHA, sigma=SIGMA):
     if noise_prior_type == NoisePriorType.GAUSSIAN:
-        alpha = alpha
         noise_prior = -0.5 * (current_image - orig_image)**2
-        noise_prior = noise_prior*alpha
-        noise_derivative = alpha * (orig_image - current_image) 
+        noise_prior = noise_prior*(1-alpha)
+        noise_derivative = (1-alpha) * (orig_image - current_image) 
     elif noise_prior_type == NoisePriorType.RICIAN:
-        alpha = 1
-        sigma = 0.2
         ratio = (orig_image * current_image) / (sigma**2 + 1e-12)
         noise_prior = - (orig_image**2 + current_image**2) / (2 * sigma**2) + np.log(i0(ratio) + 1e-12)
-        noise_prior *= alpha
+        noise_prior *= (1-alpha)
         ratio = np.clip(ratio, 0, 700)
-        noise_derivative = alpha * (-current_image / (sigma**2) + orig_image / (sigma**2) * (i1(ratio) / (i0(ratio) + 1e-12)))
+        noise_derivative = (1-alpha) * (-current_image / (sigma**2) + orig_image / (sigma**2) * (i1(ratio) / (i0(ratio) + 1e-12)))
         return noise_prior, noise_derivative
     return noise_prior, noise_derivative
 
@@ -128,21 +125,14 @@ output_dir = './denoised_results'
 os.makedirs(output_dir, exist_ok=True)
 import itertools
 
-
-alphas = [0.5, 1, 2]
+sigma = 1
+alphas = np.arange(0.1, 1.1, 0.1)
 best_results = {}
 for mrp, noise in itertools.product(priors, noise_types):
     print(f"\n=== Denoising with {mrp.name} prior and {noise.name} noise prior ===")
 
-    if noise == NoisePriorType.RICIAN:
-        steps_range = [0.001, 0.002, 0.004]
-        sigmas_range = [0.1, 1, 5]
-    else:
-        steps_range = [0.005, 0.01, 0.02]
-        sigmas_range = [1]
-
-
-    for alpha, sigma, step in itertools.product(alphas, sigmas_range, steps_range):
+    for alpha in alphas:
+        step = 0.004
         denoised_image = denoise_image(
             img_noisy,
             mrp_prior_type=mrp,
@@ -150,7 +140,7 @@ for mrp, noise in itertools.product(priors, noise_types):
             alpha=alpha,
             sigma=sigma,
             step_size=step,
-            num_iterations=50
+            num_iterations=1000
         )
         rrmse_value = rrmse(img_noiseless, denoised_image)
         print(f"alpha={alpha}, sigma={sigma}, step={step} -> RRMSE={rrmse_value:.6f}")
