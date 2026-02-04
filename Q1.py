@@ -2,6 +2,7 @@ import scipy.io
 import matplotlib.pyplot as plt
 import numpy as np
 from tqdm import tqdm, trange
+from scipy.special import i0, i1
 from enum import Enum
 import optuna
 
@@ -59,16 +60,23 @@ def apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=1):
         noise_prior = -0.5 * (current_image - orig_image)**2
         noise_prior = noise_prior*alpha
         noise_derivative = alpha * (orig_image - current_image)
+    elif noise_prior_type == NoisePriorType.RICIAN:
+        sigma = 0.2
+        ratio = (orig_image * current_image) / (sigma**2 + 1e-12)
+        ratio = np.clip(ratio, 0, 700)
+        noise_prior = - (current_image**2) / (2 * sigma**2) + np.log(i0(ratio) + 1e-12)
+        noise_prior *= alpha
+        noise_derivative = alpha * (-current_image / (sigma**2) + orig_image / (sigma**2) * (i1(ratio) / (i0(ratio) + 1e-12)))
     return noise_prior, noise_derivative
 
 # def lr_schedule(initial_lr, num_iterations)
 
-def denoise_image(img_noisy, prior_type, num_iterations=500, lr=0.01, alpha=0.5):
+def denoise_image(img_noisy, prior_type, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=500, lr=0.01, alpha=0.5):
     orig_image = img_noisy.copy()
     current_image = img_noisy.copy()
     prev_log_posterior = -np.inf
     prior, prior_derivative = apply_prior(current_image, prior_type, alpha=1-alpha)
-    noise_prior, noise_derivative = apply_noise_prior(current_image, orig_image, NoisePriorType.GAUSSIAN, alpha=alpha)
+    noise_prior, noise_derivative = apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=alpha)
     prev_log_posterior = np.sum(prior) + np.sum(noise_prior)
     posterior_derivative = prior_derivative + noise_derivative
     grad_squared_sum = posterior_derivative**2
@@ -91,17 +99,17 @@ def denoise_image(img_noisy, prior_type, num_iterations=500, lr=0.01, alpha=0.5)
     return current_image, -monotonic_increase + rrmse(img_noiseless, current_image)
 
 def objective(trial):
-    prior_type = MRFPriorType.HUBER
-    num_iterations = trial.suggest_int("num_iterations", 100, 500)
+    prior_type = MRFPriorType.LOGARITHMIC
+    num_iterations = trial.suggest_int("num_iterations", 100, 400)
     lr = trial.suggest_float("lr", 0.001, 0.1, log=True)
     alpha = trial.suggest_float("alpha", 0.01, 0.99, log=True)
     _, rrmse_value = denoise_image(img_noisy, prior_type=prior_type, num_iterations=num_iterations, lr=lr, alpha=alpha)
     return rrmse_value
 
-study = optuna.create_study(direction="minimize", study_name="denoising_hyperparameter_optimization", load_if_exists=True, storage="sqlite:///denoising_hyperparameter_optimization.db")
-if len(study.trials) == 0:
-    study.enqueue_trial({"num_iterations": 200, "lr": 0.01, "alpha": 0.5})
-study.optimize(objective, n_trials=5000)
+# study = optuna.create_study(direction="minimize", study_name="denoising_hyperparameter_optimization_log", load_if_exists=True, storage="sqlite:///denoising_hyperparameter_optimization_logarithmic.db")
+# if len(study.trials) == 0:
+#     study.enqueue_trial({"num_iterations": 200, "lr": 0.01, "alpha": 0.5})
+# study.optimize(objective, n_trials=5000)
 
 
 # # print(rrmse(img_noiseless, img_noisy))
@@ -112,3 +120,5 @@ study.optimize(objective, n_trials=5000)
 # plt.axis('off')
 # print(rrmse(img_noiseless, img_noisy))
 # plt.savefig('denoised_image_quadratic_prior.png', bbox_inches='tight', pad_inches=0)
+
+print(rrmse(img_noiseless, img_noisy))

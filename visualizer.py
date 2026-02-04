@@ -119,13 +119,16 @@ import optuna
 
 # Load and prepare data
 study = optuna.load_study(
-    study_name='denoising_hyperparameter_optimization',
-    storage='sqlite:///denoising_hyperparameter_optimization.db'
+    study_name='denoising_hyperparameter_optimization_log',
+    storage='sqlite:///denoising_hyperparameter_optimization_logarithmic.db'
 )
 
 df = study.trials_dataframe()
 completed = df[df['state'] == 'COMPLETE'].copy()
 
+print("Best trial:")
+print(study.best_trial)
+exit()
 X = completed[['params_alpha', 'params_lr']].values
 y = completed['value'].values
 
