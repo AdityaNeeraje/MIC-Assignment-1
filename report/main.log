@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.9.13)  2 FEB 2026 00:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.9.13)  5 FEB 2026 00:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -842,33 +842,84 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+<../Q3/noiseless_image.png, id=33, 198.7425pt x 266.6763pt>
+File: ../Q3/noiseless_image.png Graphic file (type png)
+<use ../Q3/noiseless_image.png>
+Package pdftex.def Info: ../Q3/noiseless_image.png  used on input line 81.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+<../Q3/noisy_image.png, id=35, 198.7425pt x 266.6763pt>
+File: ../Q3/noisy_image.png Graphic file (type png)
+<use ../Q3/noisy_image.png>
+Package pdftex.def Info: ../Q3/noisy_image.png  used on input line 86.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+ [1{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc} <../Q3/noiseless_image.png>]
+<../Q3/denoised_image_square_quadratic.png, id=46, 198.7425pt x 266.6763pt>
+File: ../Q3/denoised_image_square_quadratic.png Graphic file (type png)
+<use ../Q3/denoised_image_square_quadratic.png>
+Package pdftex.def Info: ../Q3/denoised_image_square_quadratic.png  used on input line 92.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+ [2 <../Q3/noisy_image.png>]
+<../Q3/denoised_image_quadratic.png, id=53, 198.7425pt x 266.6763pt>
+File: ../Q3/denoised_image_quadratic.png Graphic file (type png)
+<use ../Q3/denoised_image_quadratic.png>
+Package pdftex.def Info: ../Q3/denoised_image_quadratic.png  used on input line 108.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+ [3 <../Q3/denoised_image_square_quadratic.png>]
+<../Q3/denoised_image_l1_prior_alpha_0.33.png, id=60, 198.7425pt x 266.6763pt>
+File: ../Q3/denoised_image_l1_prior_alpha_0.33.png Graphic file (type png)
+<use ../Q3/denoised_image_l1_prior_alpha_0.33.png>
+Package pdftex.def Info: ../Q3/denoised_image_l1_prior_alpha_0.33.png  used on input line 124.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+ [4 <../Q3/denoised_image_quadratic.png>]
+<../Q3/log_posterior_square_quadratic_prior.png, id=67, 419.166pt x 314.3745pt>
+File: ../Q3/log_posterior_square_quadratic_prior.png Graphic file (type png)
+<use ../Q3/log_posterior_square_quadratic_prior.png>
+Package pdftex.def Info: ../Q3/log_posterior_square_quadratic_prior.png  used on input line 142.
+(pdftex.def)             Requested size: 172.72229pt x 129.54196pt.
+<../Q3/log_posterior_quadratic_prior.png, id=68, 409.7709pt x 314.3745pt>
+File: ../Q3/log_posterior_quadratic_prior.png Graphic file (type png)
+<use ../Q3/log_posterior_quadratic_prior.png>
+Package pdftex.def Info: ../Q3/log_posterior_quadratic_prior.png  used on input line 148.
+(pdftex.def)             Requested size: 172.72229pt x 132.51128pt.
+ [5 <../Q3/denoised_image_l1_prior_alpha_0.33.png>]
+<../Q3/log_posterior_l1_prior.png, id=75, 425.6703pt x 314.3745pt>
+File: ../Q3/log_posterior_l1_prior.png Graphic file (type png)
+<use ../Q3/log_posterior_l1_prior.png>
+Package pdftex.def Info: ../Q3/log_posterior_l1_prior.png  used on input line 153.
+(pdftex.def)             Requested size: 151.13693pt x 111.62051pt.
+<../Q3/log_posterior_l1_prior_left_for_more_iters.png, id=76, 425.6703pt x 314.3745pt>
+File: ../Q3/log_posterior_l1_prior_left_for_more_iters.png Graphic file (type png)
+<use ../Q3/log_posterior_l1_prior_left_for_more_iters.png>
+Package pdftex.def Info: ../Q3/log_posterior_l1_prior_left_for_more_iters.png  used on input line 158.
+(pdftex.def)             Requested size: 86.36115pt x 63.7804pt.
 
-LaTeX Warning: Empty bibliography on input line 78.
 
-[1{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./main.aux)
+LaTeX Warning: Empty bibliography on input line 161.
+
+[6 <../Q3/log_posterior_square_quadratic_prior.png> <../Q3/log_posterior_quadratic_prior.png> <../Q3/log_posterior_l1_prior.png> <../Q3/log_posterior_l1_prior_left_for_more_iters.png>] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 43E5DB9F4EDC92F09F314DA7D9D84CF2;266.
+(rerunfilecheck)             Checksum: 2123CA91FF0D97B36D61C9205AF69748;505.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 31510 strings out of 474222
- 630597 string characters out of 5748733
- 1928975 words of memory out of 5000000
- 53345 multiletter control sequences out of 15000+600000
- 564614 words of font info for 60 fonts, out of 8000000 for 9000
+ 31612 strings out of 474222
+ 633907 string characters out of 5748733
+ 1930975 words of memory out of 5000000
+ 53429 multiletter control sequences out of 15000+600000
+ 566620 words of font info for 69 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,93p,752b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,12n,93p,976b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (2 pages, 90847 bytes).
+Output written on main.pdf (7 pages, 1458919 bytes).
 PDF statistics:
- 67 PDF objects out of 1000 (max. 8388607)
- 48 compressed objects within 1 object stream
- 7 named destinations out of 1000 (max. 500000)
- 21 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 129 PDF objects out of 1000 (max. 8388607)
+ 87 compressed objects within 1 object stream
+ 23 named destinations out of 1000 (max. 500000)
+ 82 words of extra memory for PDF output out of 10000 (max. 10000000)
 

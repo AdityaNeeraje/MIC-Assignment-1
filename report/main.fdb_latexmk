@@ -1,21 +1,32 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1769971444.82888 0
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1770233006.19641 0
   "main.bcf" 0 -1 0 "pdflatex"
   "references.bib" 0 -1 0 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1769971443.89496 "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" "main.pdf" "main" 1769971444.82926 0
+["pdflatex"] 1770233000.83042 "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" "main.pdf" "main" 1770233006.19724 0
+  "../Q3/denoised_image_l1_prior_alpha_0.33.png" 1770231969.06546 210165 27dfad656c3383d8ba4a98bca830fb9a ""
+  "../Q3/denoised_image_quadratic.png" 1770218427.23875 183775 0d959699755678772a2d81da4f0343eb ""
+  "../Q3/denoised_image_square_quadratic.png" 1770222581.58071 225132 d914f22a11683184a49d399774b21f79 ""
+  "../Q3/log_posterior_l1_prior.png" 1770232446.04005 26364 95209343462e9f26f460cdc7a8b49825 ""
+  "../Q3/log_posterior_l1_prior_left_for_more_iters.png" 1770232875.1544 26732 4d57c35d91ddf82ec198b5bafadd15db ""
+  "../Q3/log_posterior_quadratic_prior.png" 1770232670.30296 25750 c47d9d0b8ab3fa1c67cb42bc64d92f88 ""
+  "../Q3/log_posterior_square_quadratic_prior.png" 1770232765.85374 27344 350d39e64935c2b55f0f25e00cccbfd0 ""
+  "../Q3/noiseless_image.png" 1770219307.57404 206972 c97a210f2348d967ed55e9d58db27b9b ""
+  "../Q3/noisy_image.png" 1770219307.46704 269949 40a408b0ada5a1f4e878d746eed9cc39 ""
   "/etc/texmf/web2c/texmf.cnf" 1725278438.93717 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" 1769971443.71022 2184 37375f160b2acdaffe417f2b91f142a3 ""
+  "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" 1770232994.34099 7250 d625a7cb09ae552e65ba29f1df05d7df ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam5.tfm" 1246382020 924 9904cf1d39e9767e7a3622f2a125a565 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam7.tfm" 1246382020 928 2dc8d444221b7a635bb58038579b861a ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm" 1246382020 908 2921f8a10601f252058503cc6570e581 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1246382020 940 75ac932a52f80982a9f8ea75d03a34cf ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm" 1136768653 1328 c834bbb027764024c09d3d2bf908b5f0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1136768653 1324 c910af8c371558dc20f2d7822f66fe64 ""
@@ -183,12 +194,12 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1726230213.06164 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1726230267 8212109 7341c62aa4b067a509ef5fe5fa144f80 ""
-  "main.aux" 1769971444.65922 386 e2b25059c259f433c4bdc26534dde1f7 "pdflatex"
+  "main.aux" 1770233005.59786 2042 8814c66219958764b04d05d88247552d "pdflatex"
   "main.bbl" 0 -1 0 "biber main"
-  "main.out" 1769971444.65922 266 43e5db9f4edc92f09f314da7d9d84cf2 "pdflatex"
-  "main.run.xml" 1769971444.66122 2311 e66a0e3ff336a5af941c7fe634558519 "pdflatex"
-  "main.tex" 1769971443.71022 2184 37375f160b2acdaffe417f2b91f142a3 ""
-  "main.toc" 1769971444.66122 97 a8665ec1d299c9d5c218a4771eb942a3 "pdflatex"
+  "main.out" 1770233005.60186 505 2123ca91ff0d97b36d61c9205af69748 "pdflatex"
+  "main.run.xml" 1770233005.61086 2311 e66a0e3ff336a5af941c7fe634558519 "pdflatex"
+  "main.tex" 1770232994.34099 7250 d625a7cb09ae552e65ba29f1df05d7df ""
+  "main.toc" 1770233005.61186 245 9223c961fb8c72934b099b45363d74e5 "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"

@@ -162,6 +162,9 @@ def denoise_image(img_noisy, prior_type, noise_prior_type=NoisePriorType.GAUSSIA
         posterior_derivative = prior_derivative + noise_derivative
         grad_squared_sum += posterior_derivative**2
         log_posterior = np.sum(prior) + np.sum(noise_prior)
+        if (abs(log_posterior - prev_log_posterior) < 10):
+            print("Stopping criterion met")
+            break
         if log_posterior - prev_log_posterior < -1e-5:
             print(i, log_posterior, prev_log_posterior)
             monotonic_increase = False
@@ -170,24 +173,27 @@ def denoise_image(img_noisy, prior_type, noise_prior_type=NoisePriorType.GAUSSIA
 
 def objective(trial):
     prior_type = MRFPriorType.QUADRATIC
-    num_iterations = trial.suggest_int("num_iterations", 5, 200)
-    lr = trial.suggest_float("lr", 0.005, 0.05, log=True)
+    num_iterations = 200
+    lr = trial.suggest_float("lr", 0.005, 0.02, log=True)
     # sigma = trial.suggest_float("sigma", 0.01, 0.011)
     # sigma_for_rician = sigma
-    alpha = trial.suggest_float("alpha", 0.01, 0.9, log=True)
+    alpha = trial.suggest_float("alpha", 1e-9, 1, log=True)
     _, rrmse_value = denoise_image(noisy_image, prior_type=prior_type, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=num_iterations, lr=lr, alpha=alpha)
     return rrmse_value
 
 import optuna
-study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study_quadratic", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study_quadratic.db")
+study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping.db")
 if len(study.trials) == 0:
-    study.enqueue_trial({
-        "num_iterations": 10, "lr": 0.02, "alpha": 0.5})
+    study.enqueue_trial({"lr": 0.02, "alpha": 0.5})
 study.optimize(objective, n_trials=500)
 
 # print(rrmse(noiseless_image, noisy_image))
 ### NOTE Best result so far for quadratic
 # final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=10, lr=0.02, alpha=0.5)
+# print(cost)
+
+final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=5000, lr=0.01, alpha=0.75)
+print(cost)
 # final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.SQUARE_QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=100, lr=0.01, alpha=0.5)
 # print("Final RRMSE: ", cost)
 # costs = []

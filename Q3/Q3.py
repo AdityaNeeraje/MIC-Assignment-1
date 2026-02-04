@@ -140,28 +140,50 @@ def apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=1):
 
 #     return current_image, rrmse(noiseless_image, current_image)
 
+def compute_log_posterior(current_image, orig_image, prior_type, noise_prior_type, alpha):
+    prior, _ = apply_prior(current_image, prior_type, alpha=1 - alpha)
+    noise_prior, _ = apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=alpha)
+    log_posterior = np.sum(prior) + np.sum(noise_prior)
+    return log_posterior
+
+log_posteriors = []
 def denoise_image(img_noisy, prior_type, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=500, lr=0.02, alpha=0.5):
+    global log_posteriors
     orig_image = img_noisy.copy()
     current_image = img_noisy.copy()
     prev_log_posterior = -np.inf
     prior, prior_derivative = apply_prior(current_image, prior_type, alpha=1-alpha)
     noise_prior, noise_derivative = apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=alpha)
     prev_log_posterior = np.sum(prior) + np.sum(noise_prior)
+    log_posteriors.append(prev_log_posterior)
     posterior_derivative = prior_derivative + noise_derivative
     grad_squared_sum = posterior_derivative**2
     monotonic_increase = True
     for i in range(num_iterations):
-        adaptive_lr = lr / (1 + 0.02*i)
+        # adaptive_lr = 0.01
+        # while compute_log_posterior(current_image + adaptive_lr * posterior_derivative, orig_image, prior_type, noise_prior_type, alpha) < prev_log_posterior:
+        #     print("decreasing lr from ", adaptive_lr, end="")
+        #     adaptive_lr *= 0.5
+        adaptive_lr = lr / (1 + 0.02*i) 
+        if (compute_log_posterior(current_image + adaptive_lr * posterior_derivative, orig_image, prior_type, noise_prior_type, alpha) < prev_log_posterior):
+            break
         # adaptive_lr = lr / (1e-6 + np.sqrt(grad_squared_sum))
         current_image += adaptive_lr * posterior_derivative
         if i > -1:
             rrmse_value = rrmse(noiseless_image, current_image)
-            # print(f"Iteration {i+1}/{num_iterations}, RRMSE: {rrmse_value:.12f}")
+            print(f"Iteration {i+1}/{num_iterations}, RRMSE: {rrmse_value:.12f}")
         prior, prior_derivative = apply_prior(current_image, prior_type, alpha=1-alpha)
         noise_prior, noise_derivative = apply_noise_prior(current_image, orig_image, NoisePriorType.GAUSSIAN, alpha=alpha)
         posterior_derivative = prior_derivative + noise_derivative
         grad_squared_sum += posterior_derivative**2
         log_posterior = np.sum(prior) + np.sum(noise_prior)
+        log_posteriors.append(log_posterior)
+        if (abs(log_posterior - prev_log_posterior) < 10):
+            print("Stopping criterion met")
+            break
+        else:
+            pass
+            # print(abs(log_posterior - prev_log_posterior))
         if log_posterior - prev_log_posterior < -1e-5:
             print(i, log_posterior, prev_log_posterior)
             monotonic_increase = False
@@ -174,22 +196,49 @@ def objective(trial):
     lr = trial.suggest_float("lr", 0.005, 0.05, log=True)
     # sigma = trial.suggest_float("sigma", 0.01, 0.011)
     # sigma_for_rician = sigma
-    alpha = trial.suggest_float("alpha", 0.01, 0.9, log=True)
+    alpha = trial.suggest_float("alpha", 0.0001, 0.9, log=True)
     _, rrmse_value = denoise_image(noisy_image, prior_type=prior_type, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=num_iterations, lr=lr, alpha=alpha)
     return rrmse_value
 
 # import optuna
-# study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study.db")
+# study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study_2", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study_2.db")
 # if len(study.trials) == 0:
 #     study.enqueue_trial({
 #         "num_iterations": 100, "lr": 0.01, "alpha": 0.5})
 # study.optimize(objective, n_trials=500)
 
-# print(rrmse(noiseless_image, noisy_image))
-### NOTE Best result so far for quadratic
 # final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=10, lr=0.02, alpha=0.5)
-final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.SQUARE_QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=100, lr=0.01, alpha=0.5)
-print("Final RRMSE: ", cost)
+final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.SQUARE_QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=13, lr=0.02, alpha=0.007)
+print(cost)
+
+plt.plot(log_posteriors)
+plt.title('Log Posterior over Iterations (Square Quadratic Prior)')
+plt.xlabel('Iteration')
+plt.ylabel('Log Posterior')
+plt.savefig('log_posterior_square_quadratic_prior', bbox_inches='tight', pad_inches=0)
+# plt.imshow(final_image, cmap='jet')
+# plt.axis('off')
+# plt.savefig("denoised_image_square_quadratic.png", bbox_inches='tight', pad_inches=0)
+
+for param, value in zip(['num_iterations', 'lr', 'alpha'], [13, 0.02, 0.007]):
+    print(f"{param}: {value}")
+    for new_value in [value*0.8, value*1.2]:
+        if param == 'num_iterations':
+            test_num_iterations = int(new_value)
+            test_lr = 0.02
+            test_alpha = 0.007
+        elif param == 'lr':
+            test_num_iterations = 13
+            test_lr = new_value
+            test_alpha = 0.007
+        else:
+            test_num_iterations = 13
+            test_lr = 0.02
+            test_alpha = new_value
+        test_image, test_cost = denoise_image(noisy_image, prior_type=MRFPriorType.SQUARE_QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=test_num_iterations, lr=test_lr, alpha=test_alpha)
+        print(f"    Testing {param}={new_value}: RRMSE={test_cost}")
+
+# print("Final RRMSE: ", cost)
 # costs = []
 # for alpha in np.linspace(0, 1, 100):
 #     print(f"Alpha: {alpha}")

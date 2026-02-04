@@ -75,6 +75,89 @@
     \end{itemize}
     \end{itemize}
 \end{enumerate}
+\section{RGB Microscopy Image}
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/noiseless_image.png}
+    \caption{Noiseless Image}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/noisy_image.png}
+    \caption{Noisy Image}
+\end{figure}
+For the algorithm, I tried a variety of learning rate schedules. One idea was to start off with lr=1 or 100, and use Armijo backtracking. In most cases, this led to the lr in the first few steps starting at around 0.01, and going down to around 0.0001 after 100 iterations. However, since this led to the algorithm being very slow, I tried a harmonic schedule, breaking from the loop if the log\_posterior increases. Starting with an lr of around 0.01 means it is in practice similar to what we'd have gotten using Armijo backtracking, and if it does break, the learning rates found by Armijo backtracking thereafter would be small enough that I choose to ignore the iterations needed for convergence thereafter (note that the learning rate is already harmonically annealed, so this break, if it occurs, would occur after 200+ iterations).  
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_square_quadratic.png}
+    \caption{Denoised Image using Square Quadratic Prior}
+\end{figure}
+The hyperparameters used for Square Quadratic prior were: num\_iterations=13, lr=0.02, alpha=0.007. The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.16990873043475013
+  \item Testing num\_iterations=10.4: RRMSE=0.17009320070607142 (In implementation, int() is used, so this is equivalent to num\_iterations=10. Same holds for other reported iterations below)
+  \item Testing num\_iterations=15.6: RRMSE=0.16997032019638075
+  \item Testing lr=0.016: RRMSE=0.17009265202872942
+  \item Testing lr=0.024: RRMSE=0.17004137576117767
+  \item Testing alpha=0.0056: RRMSE=0.1699087402612248
+  \item Testing alpha=0.0084: RRMSE=0.16990874126397598
+\end{itemize}
+The code for the same can be found in Q3/Q3.py.
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_quadratic.png}
+    \caption{Denoised Image using Quadratic Prior}
+\end{figure}
+The hyperparameters used for Quadratic prior were: num\_iterations=200, lr=0.005, alpha=0.75. The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.16791673891407824
+  \item Testing num\_iterations=160.0: RRMSE=0.16792972304809856
+  \item num\_iterations=240.0: RRMSE=0.16791673891407824 (same as optimal, since a stopping criterion was hit before 200 iterations)
+  \item Testing lr=0.004: RRMSE=0.1680409007677516
+  \item Testing lr=0.006: RRMSE=0.16791945279249548
+  \item Testing alpha=0.6: RRMSE=0.16905218722239362
+  \item Testing alpha=0.9: RRMSE=0.17197550657716698
+\end{itemize}
+The code for the same can be found in Q3/Q3\_Armijo.py.
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_l1_prior_alpha_0.33.png}
+    \caption{Denoised Image using L1 Prior}
+\end{figure}
+The hyperparameters used for L1 prior were num\_iterations=16, lr=0.005, alpha=0.33. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
+The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.17042171595367905
+  \item Testing num\_iterations=12.8: RRMSE=0.17071966176927095
+  \item num\_iterations=19.2: RRMSE=0.1705487833136559
+  \item Testing lr=0.004: RRMSE=0.1706526352724471
+  \item Testing lr=0.006: RRMSE=0.17061182760920562
+  \item Testing alpha=0.264: RRMSE=0.1704814069288104
+  \item Testing alpha=0.396: RRMSE=0.17046985201089676
+\end{itemize}
+The code for the same can be found in Q3/Q3\_L1.py.
+\subsection{Part 2}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_square_quadratic_prior.png}
+    \caption{Log Posterior over Iterations (Square Quadratic Prior)}
+
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_quadratic_prior.png}
+    \caption{Log Posterior over Iterations (Quadratic Prior)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{../Q3/log_posterior_l1_prior.png}
+    \caption{Log Posterior over Iterations (L1 Prior)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{../Q3/log_posterior_l1_prior_left_for_more_iters.png}
+    \caption{Log Posterior over Iterations (L1 Prior - More Iterations, only for comparison)}
+\end{figure}
 \printbibliography
 
 \end{document}
