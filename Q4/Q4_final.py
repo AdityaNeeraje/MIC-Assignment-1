@@ -11,7 +11,9 @@ from numpy.lib.stride_tricks import sliding_window_view
 file = h5py.File('../data/assignmentImageDenoising_chestCT.mat', 'r')
 data = np.array(file['imageChestCT'])
 
-data = data.astype(np.float32) / 1024.0
+minimum = np.min(data)
+maximum = np.max(data)
+data = (data.astype(np.float32)-minimum) / (maximum - minimum)
 
 K = 64
 
@@ -51,8 +53,8 @@ def proximal_gradient_descent(D, patches, p, sparsity_lambda, num_iterations=100
     
     return Z
 
-def rrmse(original_patches, D):
-    reconstructions = (D @ proximal_gradient_descent(D, original_patches, p=0.8, sparsity_lambda=0.5, num_iterations=50)).T
+def rrmse(original_patches, D, p, sparsity_lambda):
+    reconstructions = (D @ proximal_gradient_descent(D, original_patches, p=p, sparsity_lambda=sparsity_lambda, num_iterations=50)).T
     error = np.sqrt(np.mean((original_patches - reconstructions)**2)) / np.sqrt(np.mean(original_patches**2))
     reconstructed_image = merge_reconstructed_patches(reconstructions.reshape(-1, 8, 8))
     error2 = np.sqrt(np.mean((data - reconstructed_image)**2)) / np.sqrt(np.mean(data**2))
@@ -104,13 +106,12 @@ def dictionary_learning(patches_to_use, K, p=2, sparsity_lambda=0.1, num_iterati
     D = np.random.randn(n_features, K)
     D /= np.linalg.norm(D, axis=0, keepdims=True)+1e-10
 
-
     for i in range(num_iterations):
         i_arg = i
         Z = proximal_gradient_descent(D, patches_to_use, p, sparsity_lambda, num_iterations=50)
         D = update_atoms(patches_to_use, D, Z)
         # reconstructions = (D @ Z)
-        # error, error2 = rrmse(patches, D)
+        # error, error2 = rrmse(patches, D, p)
         # print(f"Iteration {i+1}/{num_iterations}, Reconstruction Error: {error:.6f}, Image Reconstruction Error: {error2:.6f}")
         # if i%5==1:
 
@@ -120,14 +121,15 @@ patches_to_use = patches[np.where(np.var(patches, axis=(1,2))>0.0510152)[0]]
 patches_to_use = patches_to_use.reshape(patches_to_use.shape[0], -1)
 patches = patches.reshape(patches.shape[0], -1)
 
-p = 1.6
+import sys
+p = float(sys.argv[1])
 import optuna
 study = optuna.create_study(direction='minimize', study_name=f'sparsity_optimization_{p}', storage='sqlite:///sparsity_optimization.db', load_if_exists=True)
 
 def objective(trial):
     sparsity_lambda = trial.suggest_float('sparsity_lambda', 0.01, 5.0, log=True)
     D_learned = dictionary_learning(patches_to_use, K, p=p, sparsity_lambda=sparsity_lambda, num_iterations=10)
-    _, error = rrmse(patches, D_learned)
+    _, error = rrmse(patches, D_learned, p, sparsity_lambda)
     return error
 # D_learned = dictionary_learning(patches_to_use, K, p=p, sparsity_lambda=0.2, num_iterations=20)
 

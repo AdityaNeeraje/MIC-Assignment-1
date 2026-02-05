@@ -11,16 +11,13 @@ from numpy.lib.stride_tricks import sliding_window_view
 file = h5py.File('../data/assignmentImageDenoising_chestCT.mat', 'r')
 data = np.array(file['imageChestCT'])
 
-data = data.astype(np.float32) / 1024.0
-print(data.shape)
+minimum = np.min(data)
+maximum = np.max(data)
+data = (data.astype(np.float32)-minimum) / (maximum - minimum)
 
 K = 64
 
 patches = sliding_window_view(data, (8, 8)).reshape(-1, 8, 8)
-variances = np.var(patches, axis=(1,2))
-# print(np.max(variances))
-# print(np.quantile(variances, [0.9]))
-# exit()
 orig_patches = patches.copy()
 # print(np.where(np.var(patches, axis=(1,2))>1000)[0].shape)
 # There are 253415 non-zero variance patches
@@ -28,7 +25,6 @@ orig_patches = patches.copy()
 # There are 188515 patches with variance > 40
 # There are 176038 patches with variance > 60
 # There are 168059 patches with variance > 80
-
 def update_atoms(patches, D, sparse_codes):
     print(patches.shape, D.shape, sparse_codes.shape)
     ZZt = sparse_codes @ sparse_codes.T
@@ -37,8 +33,7 @@ def update_atoms(patches, D, sparse_codes):
     return D
 
 def proximal_gradient_descent(D, patches, p, sparsity_lambda, num_iterations=100):
-    num_iterations=70
-    # num_iterations = 10
+    num_iterations = 70
     # if p==2:
     #     # Closed form solution for L2 sparsity
     #     n_atoms, n_samples = D.shape[1], patches.shape[0]
@@ -58,8 +53,8 @@ def proximal_gradient_descent(D, patches, p, sparsity_lambda, num_iterations=100
     
     return Z
 
-def rrmse(original_patches, D):
-    reconstructions = (D @ proximal_gradient_descent(D, original_patches, p=0.8, sparsity_lambda=0.5, num_iterations=50)).T
+def rrmse(original_patches, D, p, sparsity_lambda):
+    reconstructions = (D @ proximal_gradient_descent(D, original_patches, p=p, sparsity_lambda=sparsity_lambda, num_iterations=50)).T
     error = np.sqrt(np.mean((original_patches - reconstructions)**2)) / np.sqrt(np.mean(original_patches**2))
     reconstructed_image = merge_reconstructed_patches(reconstructions.reshape(-1, 8, 8))
     error2 = np.sqrt(np.mean((data - reconstructed_image)**2)) / np.sqrt(np.mean(data**2))
@@ -85,7 +80,7 @@ def merge_reconstructed_patches(reconstructed_patches, image_shape=(512, 512), p
             counts[i:i+n_rows, j:j+n_cols] += 1
     img = reconstructed / counts
     # plt.imshow(img, cmap='gray')
-    # plt.title(f"Reconstructed Image at Iter {i_arg+1}, p={p_arg}, lambda={sparsity_lambda_arg}")
+    # # plt.title(f"Reconstructed Image at Iter {i_arg+1}, p={p_arg}, lambda={sparsity_lambda_arg}")
     # plt.axis('off')
     # plt.savefig(f'reconstructed_iter{i_arg+1}_p{p_arg}_lambda{sparsity_lambda_arg}.png')
     # plt.close()
@@ -102,12 +97,15 @@ def merge_reconstructed_patches(reconstructed_patches, image_shape=(512, 512), p
 
     # return reconstructed_image / (weight_image + 1e-10)
 
+recon_errors = []
+
 def dictionary_learning(patches_to_use, K, p=2, sparsity_lambda=0.1, num_iterations=10):
-    global patches
+    global patches, recon_errors
     global p_arg, sparsity_lambda_arg, i_arg
     p_arg = p
     sparsity_lambda_arg = sparsity_lambda
     n_features = patches.shape[1]
+    np.random.seed(42)
     D = np.random.randn(n_features, K)
     D /= np.linalg.norm(D, axis=0, keepdims=True)+1e-10
 
@@ -117,19 +115,44 @@ def dictionary_learning(patches_to_use, K, p=2, sparsity_lambda=0.1, num_iterati
         Z = proximal_gradient_descent(D, patches_to_use, p, sparsity_lambda, num_iterations=50)
         D = update_atoms(patches_to_use, D, Z)
         reconstructions = (D @ Z)
-        error, error2 = rrmse(patches, D)
-        print(f"Iteration {i+1}/{num_iterations}, Reconstruction Error: {error:.6f}, Image Reconstruction Error: {error2:.6f}")
+        recon_errors.append(np.sqrt(np.mean((patches_to_use - reconstructions.T)**2))/np.sqrt(np.mean(patches_to_use**2)))  
+        # print(f"Iteration {i+1}, Reconstruction Error: {np.sqrt(np.mean((patches_to_use - reconstructions.T)**2))/np.sqrt(np.mean(patches_to_use**2)):.6f}")
+        # error, error2 = rrmse(patches, D, p, sparsity_lambda)
+        # print(f"Iteration {i+1}/{num_iterations}, Reconstruction Error: {error:.6f}, Image Reconstruction Error: {error2:.6f}")
         # if i%5==1:
 
     return D
 
-### NOTE 0.15 seems to be good for the lower values of p. For p=1.6, we need a higher value, like 1. For p=2, still testing
-
-patches_to_use = patches[np.where(np.var(patches, axis=(1,2))>0.000010152)[0]]
-print(patches_to_use.shape)
+patches_to_use = patches[np.where(np.var(patches, axis=(1,2))>0.0510152)[0]]
 patches_to_use = patches_to_use.reshape(patches_to_use.shape[0], -1)
 patches = patches.reshape(patches.shape[0], -1)
-p=2
-D_learned = dictionary_learning(patches_to_use, K, p=p, sparsity_lambda=p/1.6, num_iterations=10)
-_, error = rrmse(patches, D_learned)
-print(error)
+
+import sys
+try:
+    p = float(sys.argv[1])
+except:
+    p = 0.8
+# import optuna
+# study = optuna.create_study(direction='minimize', study_name=f'sparsity_optimization_{p}', storage='sqlite:///sparsity_optimization.db', load_if_exists=True)
+
+# def objective(trial):
+#     sparsity_lambda = trial.suggest_float('sparsity_lambda', 0.01, 5.0, log=True)
+#     D_learned = dictionary_learning(patches_to_use, K, p=p, sparsity_lambda=sparsity_lambda, num_iterations=10)
+#     _, error = rrmse(patches, D_learned, p, sparsity_lambda)
+#     return error
+D_learned = dictionary_learning(patches_to_use, K, p=p, sparsity_lambda=0.1, num_iterations=10)
+r_learned = proximal_gradient_descent(D_learned, patches, p=p, sparsity_lambda=0.1, num_iterations=50)
+plt.hist(np.abs(r_learned.flatten()), bins=100)
+plt.yscale('log')
+plt.xlabel('Absolute Coefficient Value')
+plt.ylabel('Frequency (log scale)')
+plt.title(f'Histogram of Sparse Coefficients (p={p}, lambda=0.1)')
+plt.savefig(f'sparse_coefficients_histogram_p{p}_lambda0.1.png')
+plt.close()
+plt.plot(recon_errors)
+plt.xlabel('Iteration')
+plt.ylabel('Reconstruction Error')
+plt.title(f'Reconstruction Error over Iterations (p={p}, lambda=0.1)')
+plt.savefig(f'reconstruction_error_p{p}_lambda0.1.png')
+np.savez(f'dictionary_p{p}_lambda0.1.npz', D=D_learned)
+# study.optimize(objective, n_trials=30)
