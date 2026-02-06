@@ -170,6 +170,21 @@ Note that an additive constant can exist in the log posterior, as terms that wer
             \end{tabular}
             \caption{RRMSE comparison across prior and noise model combinations}
         \end{table}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_QUADRATIC_GAUSSIAN_1000iters.png}
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_QUADRATIC_RICIAN_1000iters.png}
+
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_HUBER_GAUSSIAN_1000iters.png}
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_HUBER_RICIAN_1000iters.png}
+
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_LOGARITHMIC_GAUSSIAN_1000iters.png}
+            \includegraphics[width=0.32\textwidth]{../Q1/denoised_results_final_1000/final_LOGARITHMIC_RICIAN_1000iters.png}
+
+            \caption{Denoised results using different MRF priors and noise models}
+            \label{fig:q1-denoised}
+        \end{figure}
+
 
         \item \textbf{Logarithmic Prior Refinement:}  
         Further tuning of the Logarithmic prior under a Rician likelihood resulted in improved reconstruction quality. Using a learning rate of \textbf{0.02}, with $\alpha = 0.4$ and $\gamma = 0.1$, the RRMSE was reduced to \textbf{0.1456}.
