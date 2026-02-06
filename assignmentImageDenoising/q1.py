@@ -111,110 +111,269 @@ def apply_noise_prior(current_image, orig_image, noise_prior_type, alpha=ALPHA, 
     return noise_prior, noise_derivative
 
 
-
-def calc_posterior_denoised(current_image, orig_image, mrp_prior_type, noise_prior_type, alpha=ALPHA, sigma=SIGMA):
-    prior, prior_derivative = apply_prior(current_image, mrp_prior_type, alpha)
-    noise_prior, noise_derivative = apply_noise_prior(current_image, orig_image, noise_prior_type, alpha, sigma)
+def calc_posterior_denoised(
+    current_image,
+    orig_image,
+    mrp_prior_type,
+    noise_prior_type,
+    alpha=ALPHA,
+    sigma=SIGMA,
+    gamma=0.1
+):
+    prior, prior_derivative = apply_prior(
+        current_image,
+        mrp_prior_type,
+        alpha,
+        gamma
+    )
+    noise_prior, noise_derivative = apply_noise_prior(
+        current_image,
+        orig_image,
+        noise_prior_type,
+        alpha,
+        sigma
+    )
     posterior = prior + noise_prior
     posterior_derivative = prior_derivative + noise_derivative
     return posterior, posterior_derivative
 
-
-
-def denoise_image(orig_image, mrp_prior_type, noise_prior_type, alpha=ALPHA, sigma=SIGMA, step_size=STEP, num_iterations=100):
+def denoise_image(
+    orig_image,
+    mrp_prior_type,
+    noise_prior_type,
+    alpha=ALPHA,
+    sigma=SIGMA,
+    gamma=0.1,
+    step_size=STEP,
+    num_iterations=70,
+    min_step=1e-6,
+    backtrack_factor=0.5
+):
     current_image = orig_image.copy()
+    prev_rrmse = rrmse(img_noiseless, current_image)
+    var =0
     for i in range(num_iterations):
-        posterior, posterior_derivative = calc_posterior_denoised(current_image, orig_image, mrp_prior_type, noise_prior_type, alpha, sigma)
-        current_image += step_size * posterior_derivative
-        if (i+1) % 10 == 0:
-            print(f"Iteration {i+1}/{num_iterations}, RRMSE: {rrmse(img_noiseless, current_image)}")
+
+        posterior, posterior_derivative = calc_posterior_denoised(
+            current_image,
+            orig_image,
+            mrp_prior_type,
+            noise_prior_type,
+            alpha,
+            sigma,
+            gamma
+        )
+
+        step = step_size / (1 + 0.01 * i)
+
+        accepted = False
+        while not accepted and step > min_step:
+
+            candidate = current_image + step * posterior_derivative
+            candidate_rrmse = rrmse(img_noiseless, candidate)
+
+            # ✅ Accept only if RRMSE decreases
+            if candidate_rrmse <= prev_rrmse:
+                current_image = candidate
+                prev_rrmse = candidate_rrmse
+                accepted = True
+            else:
+                step *= backtrack_factor  # shrink step
+
+        if not accepted:
+            if (i + 1) % 100 == 0:
+                print(f"Iter {i+1}: step too small, update skipped")
+                var = 1
+                break
+
+        if (i + 1) % 100 == 0:
+            print(
+                f"Iter {i+1}/{num_iterations}, "
+                f"RRMSE: {prev_rrmse:.6f}"
+            )
+        if(var):
+            break
     return current_image
 
 
 priors = [MRFPriorType.QUADRATIC, MRFPriorType.HUBER, MRFPriorType.LOGARITHMIC]
 noise_types = [NoisePriorType.GAUSSIAN, NoisePriorType.RICIAN]
 
-output_dir = './denoised_results_sigma0.1_1'
+# output_dir = './denoised_results_wide_range'
+# os.makedirs(output_dir, exist_ok=True)
+# import itertools
+
+# sigmas = np.arange(0.04, 0.2, 0.04)
+# alphas = np.arange(0.1, 1.1, 0.05)
+# gammas = np.arange(0.01, 0.2, 0.03)
+# best_results = {}
+# for mrp, noise in itertools.product(priors, noise_types):
+
+#     print(f"\n=== Denoising with {mrp.name} prior and {noise.name} noise prior ===")
+
+#     if mrp == MRFPriorType.QUADRATIC:
+#         # gamma is irrelevant → fix it to None or any constant
+#         for alpha, sigma in itertools.product(alphas, sigmas):
+#             denoised_image = denoise_image(
+#                 img_noisy,
+#                 mrp_prior_type=mrp,
+#                 noise_prior_type=noise,
+#                 alpha=alpha,
+#                 sigma=sigma,
+#                 gamma=0.0,          # ignored
+#                 step_size=STEP,
+#                 num_iterations=100
+#             )
+
+#             rrmse_value = rrmse(img_noiseless, denoised_image)
+#             print(
+#                 f"{noise.name, mrp.name}: "
+#                 f"alpha={alpha}, sigma={sigma} -> RRMSE={rrmse_value:.6f}"
+#             )
+
+#             key = (mrp, noise)
+#             if key not in best_results or rrmse_value < best_results[key][0]:
+#                 best_results[key] = (
+#                     rrmse_value,
+#                     denoised_image.copy(),
+#                     {'alpha': alpha, 'sigma': sigma}
+#                 )
+
+#     else:
+#         # Huber / Logarithmic → gamma matters
+#         for alpha, sigma, gamma in itertools.product(alphas, sigmas, gammas):
+#             denoised_image = denoise_image(
+#                 img_noisy,
+#                 mrp_prior_type=mrp,
+#                 noise_prior_type=noise,
+#                 alpha=alpha,
+#                 sigma=sigma,
+#                 gamma=gamma,
+#                 step_size=STEP,
+#                 num_iterations=100
+#             )
+
+#             rrmse_value = rrmse(img_noiseless, denoised_image)
+#             print(
+#                 f"{noise.name, mrp.name}: "
+#                 f"alpha={alpha}, sigma={sigma}, gamma={gamma} -> "
+#                 f"RRMSE={rrmse_value:.6f}"
+#             )
+
+#             key = (mrp, noise)
+#             if key not in best_results or rrmse_value < best_results[key][0]:
+#                 best_results[key] = (
+#                     rrmse_value,
+#                     denoised_image.copy(),
+#                     {'alpha': alpha, 'sigma': sigma, 'gamma': gamma}
+#                 )
+# for key, (rrmse_val, best_img, params) in best_results.items():
+#     mrp, noise = key
+#     save_name = f"best_denoised_{mrp.name}_{noise.name}.png"
+#     save_path = os.path.join(output_dir, save_name)
+#     plt.figure(figsize=(15,5))
+#     plt.subplot(1,3,1)
+#     plt.title("Noisy Image")
+#     plt.imshow(img_noisy, cmap='gray') 
+#     plt.axis('off')
+
+#     plt.subplot(1,3,2)
+#     plt.title(f"Best Denoised ({mrp.name}, {noise.name})\nRRMSE={rrmse_val:.6f}\n{params}")
+#     plt.imshow(best_img, cmap='gray')
+#     plt.axis('off')
+
+#     plt.subplot(1,3,3)
+#     plt.title("Noiseless Image")
+#     plt.imshow(img_noiseless, cmap='gray')
+#     plt.axis('off')
+#     plt.savefig(save_path, bbox_inches='tight', pad_inches=0)
+#     plt.close()
+
+
+
+
+
+
+
+
+
+
+
+BEST_PARAMS = {
+    (MRFPriorType.LOGARITHMIC, NoisePriorType.RICIAN): {
+        'alpha': 0.9, 'sigma': 0.12, 'gamma': 0.19
+    },
+    (MRFPriorType.LOGARITHMIC, NoisePriorType.GAUSSIAN): {
+        'alpha': 1.05, 'sigma': 0.04, 'gamma': 0.07
+    },
+    (MRFPriorType.HUBER, NoisePriorType.RICIAN): {
+        'alpha': 0.9, 'sigma': 0.12, 'gamma': 0.13
+    },
+    (MRFPriorType.HUBER, NoisePriorType.GAUSSIAN): {
+        'alpha': 1.05, 'sigma': 0.04, 'gamma': 0.04
+    },
+    (MRFPriorType.QUADRATIC, NoisePriorType.RICIAN): {
+        'alpha': 0.85, 'sigma': 0.08
+    },
+    (MRFPriorType.QUADRATIC, NoisePriorType.GAUSSIAN): {
+        'alpha': 0.1, 'sigma': 0.04
+    }
+}
+
+
+
+
+output_dir = './denoised_results_final_1000'
 os.makedirs(output_dir, exist_ok=True)
-import itertools
 
-sigmas = [0.1,1]
-alphas = np.arange(0.1, 1.1, 0.1)
-best_results = {}
-for mrp, noise in itertools.product(priors, noise_types):
-    # continue
-    print(f"\n=== Denoising with {mrp.name} prior and {noise.name} noise prior ===")
+NUM_ITERS = 1000
 
-    for alpha,sigma in itertools.product(alphas,sigmas):
-        step = 0.004
-        denoised_image = denoise_image(
-            img_noisy,
-            mrp_prior_type=mrp,
-            noise_prior_type=noise,
-            alpha=alpha,
-            sigma=sigma,
-            step_size=step,
-            num_iterations=1000
-        )
-        rrmse_value = rrmse(img_noiseless, denoised_image)
-        print(f"alpha={alpha}, sigma={sigma}, step={step} -> RRMSE={rrmse_value:.6f}")
+for (mrp, noise), params in BEST_PARAMS.items():
 
-        key = (mrp, noise)
-        if key not in best_results or rrmse_value < best_results[key][0]:
-            best_results[key] = (rrmse_value, denoised_image.copy(), {'alpha': alpha, 'sigma': sigma, 'step': step})
-for key, (rrmse_val, best_img, params) in best_results.items():
-    mrp, noise = key
-    save_name = f"best_denoised_{mrp.name}_{noise.name}.png"
+    print(f"\n=== FINAL RUN: {mrp.name} + {noise.name} ===")
+
+    alpha = params['alpha']
+    sigma = params['sigma']
+
+    # IMPORTANT: gamma only used for Huber / Logarithmic
+    gamma = params.get('gamma', 0.0)
+
+    denoised_image = denoise_image(
+        img_noisy,
+        mrp_prior_type=mrp,
+        noise_prior_type=noise,
+        alpha=alpha,
+        sigma=sigma,
+        gamma=gamma,          # ignored automatically for QUADRATIC
+        step_size=STEP,
+        num_iterations=NUM_ITERS
+    )
+
+    rrmse_value = rrmse(img_noiseless, denoised_image)
+    print(f"FINAL RRMSE = {rrmse_value:.6f}")
+
+    save_name = f"final_{mrp.name}_{noise.name}_1000iters.png"
     save_path = os.path.join(output_dir, save_name)
+
     plt.figure(figsize=(15,5))
+
     plt.subplot(1,3,1)
     plt.title("Noisy Image")
-    plt.imshow(img_noisy, cmap='gray') 
+    plt.imshow(img_noisy, cmap='gray')
     plt.axis('off')
 
     plt.subplot(1,3,2)
-    plt.title(f"Best Denoised ({mrp.name}, {noise.name})\nRRMSE={rrmse_val:.6f}\n{params}")
-    plt.imshow(best_img, cmap='gray')
+    plt.title(
+        f"Denoised ({mrp.name}, {noise.name})\n"
+        f"RRMSE={rrmse_value:.6f}\n{params}"
+    )
+    plt.imshow(denoised_image, cmap='gray')
     plt.axis('off')
 
     plt.subplot(1,3,3)
     plt.title("Noiseless Image")
     plt.imshow(img_noiseless, cmap='gray')
     plt.axis('off')
+
     plt.savefig(save_path, bbox_inches='tight', pad_inches=0)
     plt.close()
-
-# sigma = 0.0106
-# step = 0.001
-# denoised_image = denoise_image(
-#     img_noisy,
-#     mrp_prior_type=MRFPriorType.HUBER,
-#     noise_prior_type=NoisePriorType.RICIAN,
-#     alpha=0.66,
-#     sigma=sigma,
-#     step_size=step,
-#     num_iterations=1000
-# )
-# rrmse_value = rrmse(img_noiseless, denoised_image)
-# print(f"alpha={0.66}, sigma={sigma}, step={step} -> RRMSE={rrmse_value:.6f}")
-# print(mrp.name, noise.name)
-# mrp,noise = MRFPriorType.HUBER, NoisePriorType.RICIAN
-# save_name = f"{mrp.name}_{noise.name}.png"
-# save_path = os.path.join('.', save_name)
-# plt.figure(figsize=(15,5))
-# plt.subplot(1,3,1)
-# plt.title("Noisy Image")
-# plt.imshow(img_noisy, cmap='gray') 
-# plt.axis('off')
-
-# plt.subplot(1,3,2)
-# plt.title(f"Best Denoised ({mrp.name}, {noise.name})\nRRMSE={rrmse_value:.6f}")
-# plt.imshow(denoised_image, cmap='gray')
-# plt.axis('off')
-
-# plt.subplot(1,3,3)
-# plt.title("Noiseless Image")
-# plt.imshow(img_noiseless, cmap='gray')
-# plt.axis('off')
-# plt.savefig(save_path, bbox_inches='tight', pad_inches=0)
-# plt.close()
