@@ -133,10 +133,10 @@ def objective(trial):
     _, rrmse_value = denoise_image(img_noisy, prior_type=prior_type, noise_prior_type=NoisePriorType.RICIAN, num_iterations=num_iterations, lr=lr, alpha=alpha, gamma=gamma)
     return rrmse_value
 
-# study = optuna.create_study(direction="minimize", study_name="denoising_hyperparameter_optimization_quad", load_if_exists=True, storage="sqlite:///denoising_hyperparameter_optimization_quad.db")
-# if len(study.trials) == 0:
-#     study.enqueue_trial({"sigma": 0.2, "alpha": 0.1})
-# study.optimize(objective, n_trials=5000)
+study = optuna.create_study(direction="minimize", study_name="denoising_hyperparameter_optimization_quad", load_if_exists=True, storage="sqlite:///denoising_hyperparameter_optimization_quad.db")
+if len(study.trials) == 0:
+    study.enqueue_trial({"lr": 0.01, "sigma": 0.10631079610543756, "alpha": 0.10951418341396571, "gamma": 0.1})
+study.optimize(objective, n_trials=5000)
 
 loaded_study = optuna.load_study(study_name="denoising_hyperparameter_optimization_quad", storage="sqlite:///denoising_hyperparameter_optimization_quad.db")
 best_trial = loaded_study.best_trial.params
