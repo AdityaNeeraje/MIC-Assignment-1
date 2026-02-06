@@ -20,6 +20,9 @@ class NoisePriorType(Enum):
     GAUSSIAN = 1
     RICIAN = 2
 
+class NoisePriorType(Enum):
+    GAUSSIAN = 1
+    RICIAN = 2
 def rrmse(true_image, predicted_image):
     return np.sqrt((np.sum((np.abs(true_image) - np.abs(predicted_image))**2))/(np.sum(np.abs(true_image)**2)))
 
@@ -47,7 +50,7 @@ def apply_prior(orig_image, prior_type, alpha=1):
         # Discontinuity-adaptive Huber Prior
         shifteds, derivative = prior_2(shifteds)
     else:
-        # Discontinuity-adaptive function
+        # Discontinuity-adaptive functionChatGPT can m
         shifteds, derivative = prior_3(shifteds)
     # shifteds = shifteds**2
     prior = -np.sum(shifteds, axis=0)*alpha
