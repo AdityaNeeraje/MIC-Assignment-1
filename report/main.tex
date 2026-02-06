@@ -65,7 +65,7 @@
 The original RRMSE between noisy and noiselss data is 0.14242647963234373.\\
 For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.18201958194439913,
   sigma: 0.10006114595081186,
-  alpha: 0.01747817066097048,
+  1-alpha: 0.01747817066097048,
   gamma: 0.04539578266385791. The results of perturbation experiments are as follows:
 \begin{itemize}
 \item RRMSE after denoising with best hyperparameters: 0.087367808495
@@ -73,15 +73,15 @@ For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.18201
 \item RRMSE after denoising with lr = 0.21842349833327895: 0.087864538592
 \item RRMSE after denoising with sigma = 0.0800489167606495: 0.091133343679
 \item RRMSE after denoising with sigma = 0.12007337514097423: 0.089858337848
-\item RRMSE after denoising with alpha = 0.013982536528776386: 0.088377391347
-\item RRMSE after denoising with alpha = 0.020973804793164578: 0.088191700110
+\item RRMSE after denoising with 1-alpha = 0.013982536528776386: 0.088377391347
+\item RRMSE after denoising with 1-alpha = 0.020973804793164578: 0.088191700110
 \item RRMSE after denoising with gamma = 0.03631662613108633: 0.088614494438
 \item RRMSE after denoising with gamma = 0.05447493919662949: 0.087749737734
 \end{itemize}
-For logarithmic MRF Prior, the optimal hyperparameters were found to be: 
+For Discontinuity Adaptive MRF Prior, the optimal hyperparameters were found to be: 
   lr: 0.15519477595362988,
   sigma: 0.10007340065552417,
-  alpha: 0.0183694892911484,
+  1-alpha: 0.0183694892911484,
   gamma: 0.09655837539434518,
     The results of perturbation experiments are as follows:
 \begin{itemize}
@@ -90,8 +90,8 @@ For logarithmic MRF Prior, the optimal hyperparameters were found to be:
     \item RRMSE after denoising with lr = 0.18623373114435585: 0.089089026582
     \item RRMSE after denoising with sigma = 0.08005872052441934: 0.093702200653
     \item RRMSE after denoising with sigma = 0.120088080786629: 0.091536742534
-    \item RRMSE after denoising with alpha = 0.014695591432918721: 0.090074382283
-    \item RRMSE after denoising with alpha = 0.02204338714937808: 0.089648401650
+    \item RRMSE after denoising with 1-alpha = 0.014695591432918721: 0.090074382283
+    \item RRMSE after denoising with 1-alpha = 0.02204338714937808: 0.089648401650
     \item RRMSE after denoising with gamma = 0.07724670031547615: 0.100505179454
     \item RRMSE after denoising with gamma = 0.11587005047321422: 0.089634912736
 \end{itemize}
@@ -101,8 +101,8 @@ The results of perturbation experiments are as follows:
     \item RRMSE after denoising with best hyperparameters: 0.096212139965
     \item RRMSE after denoising with sigma = 0.08504863688435005: 0.099703972997
     \item RRMSE after denoising with sigma = 0.12757295532652507: 0.098373401967
-    \item RRMSE after denoising with alpha = 0.08761134673117257: 0.097028310483
-    \item RRMSE after denoising with alpha = 0.13141702009675885: 0.096747020996
+    \item RRMSE after denoising with 1-alpha = 0.08761134673117257: 0.097028310483
+    \item RRMSE after denoising with 1-alpha = 0.13141702009675885: 0.096747020996
     \item RRMSE after denoising with gamma = 0.1027410618446974: 0.096212139965
     \item RRMSE after denoising with gamma = 0.15411159276704609: 0.096212139965
     \item RRMSE after denoising with lr = 0.008: 0.096299001249
@@ -122,7 +122,7 @@ For all parameters, the algorithm hit a stopping criterion after roughly 10-20 i
         \subcaptionbox{Denoised (Huber MRF)}{
             \includegraphics[width=0.28\textwidth]{../Q2/denoised_image_huber_prior.png}
         } \\[0.5em]
-        \subcaptionbox{Denoised (Logarithmic MRF)}{
+        \subcaptionbox{Denoised (Discontinuity Adaptive MRF)}{
             \includegraphics[width=0.28\textwidth]{../Q2/denoised_image_logarithmic_prior.png}
         } &
         \subcaptionbox{Denoised (Quadratic MRF)}{
@@ -138,7 +138,7 @@ For all parameters, the algorithm hit a stopping criterion after roughly 10-20 i
         \subcaptionbox{Huber MRF Prior}{
             \includegraphics[width=0.28\textwidth]{../Q2/log_posterior_huber_prior.png}
         } &
-        \subcaptionbox{Logarithmic MRF Prior}{
+        \subcaptionbox{Discontinuity Adaptive MRF Prior}{
             \includegraphics[width=0.28\textwidth]{../Q2/log_posterior_logarithmic_prior.png}
         } &
         \subcaptionbox{Quadratic MRF Prior}{
@@ -153,10 +153,10 @@ Note that an additive constant can exist in the log posterior, as terms that wer
   \item The RRMSE between the noisy and noiseless image is 0.2985791.
   \item The optimal hyperparameters were found with the aid of Optuna to speed up the search, as well as manual intervention to limit the search space. For learning rate schedules, I experimented with a few common techniques, such as an AdaGrad-style schedule, before observing that a simple harmonic schedule worked very well in practice. 
    \begin{itemize}
-    \item Logarithmic Prior: I found that Rician noise worked better, with a learning rate of 0.02. Alpha = 0.4 and gamma=0.1, giving an RRMSE of 0.145578. The results of our perturbation experiments are as follows:
+    \item Discontinuity Adaptive Prior: I found that Rician noise worked better, with a learning rate of 0.02. 1-Alpha = 0.4 and gamma=0.1, giving an RRMSE of 0.145578. The results of our perturbation experiments are as follows:
     \begin{itemize}
-    \item RRMSE with alpha=0.3200: 0.150245
-    \item RRMSE with alpha=0.4800: 0.148887
+    \item RRMSE with 1-alpha=0.3200: 0.150245
+    \item RRMSE with 1-alpha=0.4800: 0.148887
     \item RRMSE with gamma=0.0800: 0.146958
     \item RRMSE with gamma=0.1200: 0.146381
     \end{itemize}
@@ -179,15 +179,15 @@ For the algorithm, I tried a variety of learning rate schedules. One idea was to
     \includegraphics{../Q3/denoised_image_square_quadratic.png}
     \caption{Denoised Image using Square Quadratic Prior}
 \end{figure}
-The hyperparameters used for Square Quadratic prior were: num\_iterations=13, lr=0.02, alpha=0.007. The results of perturbation experiments are as follows:
+The hyperparameters used for Square Quadratic prior were: num\_iterations=13, lr=0.02, 1-alpha=0.007. The results of perturbation experiments are as follows:
 \begin{itemize}
   \item Optimal parameters: RRMSE = 0.16990873043475013
   \item Testing num\_iterations=10.4: RRMSE=0.17009320070607142 (In implementation, int() is used, so this is equivalent to num\_iterations=10. Same holds for other reported iterations below)
   \item Testing num\_iterations=15.6: RRMSE=0.16997032019638075
   \item Testing lr=0.016: RRMSE=0.17009265202872942
   \item Testing lr=0.024: RRMSE=0.17004137576117767
-  \item Testing alpha=0.0056: RRMSE=0.1699087402612248
-  \item Testing alpha=0.0084: RRMSE=0.16990874126397598
+  \item Testing 1-alpha=0.0056: RRMSE=0.1699087402612248
+  \item Testing 1-alpha=0.0084: RRMSE=0.16990874126397598
 \end{itemize}
 The code for the same can be found in Q3/Q3.py.
 \begin{figure}[H]
@@ -195,15 +195,15 @@ The code for the same can be found in Q3/Q3.py.
     \includegraphics{../Q3/denoised_image_quadratic.png}
     \caption{Denoised Image using Quadratic Prior}
 \end{figure}
-The hyperparameters used for Quadratic prior were: num\_iterations=200, lr=0.005, alpha=0.75. The results of perturbation experiments are as follows:
+The hyperparameters used for Quadratic prior were: num\_iterations=200, lr=0.005, 1-alpha=0.75. The results of perturbation experiments are as follows:
 \begin{itemize}
   \item Optimal parameters: RRMSE = 0.16791673891407824
   \item Testing num\_iterations=160.0: RRMSE=0.16792972304809856
   \item num\_iterations=240.0: RRMSE=0.16791673891407824 (same as optimal, since a stopping criterion was hit before 200 iterations)
   \item Testing lr=0.004: RRMSE=0.1680409007677516
   \item Testing lr=0.006: RRMSE=0.16791945279249548
-  \item Testing alpha=0.6: RRMSE=0.16905218722239362
-  \item Testing alpha=0.9: RRMSE=0.17197550657716698
+  \item Testing 1-alpha=0.6: RRMSE=0.16905218722239362
+  \item Testing 1-alpha=0.9: RRMSE=0.17197550657716698
 \end{itemize}
 The code for the same can be found in Q3/Q3\_Armijo.py.
 \begin{figure}[H]
@@ -211,7 +211,7 @@ The code for the same can be found in Q3/Q3\_Armijo.py.
     \includegraphics{../Q3/denoised_image_l1_prior_alpha_0.33.png}
     \caption{Denoised Image using L1 Prior}
 \end{figure}
-The hyperparameters used for L1 prior were num\_iterations=16, lr=0.005, alpha=0.33. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
+The hyperparameters used for L1 prior were num\_iterations=16, lr=0.005, 1-alpha=0.33. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
 The results of perturbation experiments are as follows:
 \begin{itemize}
   \item Optimal parameters: RRMSE = 0.17042171595367905
@@ -219,8 +219,8 @@ The results of perturbation experiments are as follows:
   \item num\_iterations=19.2: RRMSE=0.1705487833136559
   \item Testing lr=0.004: RRMSE=0.1706526352724471
   \item Testing lr=0.006: RRMSE=0.17061182760920562
-  \item Testing alpha=0.264: RRMSE=0.1704814069288104
-  \item Testing alpha=0.396: RRMSE=0.17046985201089676
+  \item Testing 1-alpha=0.264: RRMSE=0.1704814069288104
+  \item Testing 1-alpha=0.396: RRMSE=0.17046985201089676
 \end{itemize}
 The code for the same can be found in Q3/Q3\_L1.py.
 \subsection{Part 2}

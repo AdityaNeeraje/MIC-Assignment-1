@@ -222,7 +222,7 @@ import optuna
 
 # loaded_study = optuna.load_study(study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping", storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping.db")
 
-final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.L1, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=200, lr=0.005, alpha=0.33)
+final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.L1, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=16, lr=0.005, alpha=0.33)
 print(cost)
 
 plt.plot(log_posteriors)
@@ -230,10 +230,10 @@ plt.title('Log Posterior over Iterations (L1 Prior)')
 plt.xlabel('Iteration')
 plt.ylabel('Log Posterior')
 plt.savefig('log_posterior_l1_prior_left_for_more_iters', bbox_inches='tight', pad_inches=0)
-# plt.imshow(final_image, cmap='jet')
-# plt.title('Denoised Image with L1 Prior (alpha=0.33)')
-# plt.axis('off')
-# plt.savefig('denoised_image_l1_prior_alpha_0.33.png', bbox_inches='tight', pad_inches=0)
+plt.imshow(final_image, cmap='jet')
+plt.title('Denoised Image with L1 Prior (alpha=0.33)')
+plt.axis('off')
+plt.savefig('denoised_image_l1_prior_alpha_0.33.png', bbox_inches='tight', pad_inches=0)
 
 for param, value in zip(['num_iterations', 'lr', 'alpha'], [16, 0.005, 0.33]):
     print(f"{param}: {value}")

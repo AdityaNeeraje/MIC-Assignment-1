@@ -1,18 +1,18 @@
 # Fdb version 4
-["biber main"] 0 "main.bcf" "main.bbl" "main" 1770288137.76184 0
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1770404305.47945 0
   "main.bcf" 0 -1 0 "pdflatex"
   "references.bib" 0 -1 0 ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1770288135.73814 "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" "main.pdf" "main" 1770288137.76216 0
+["pdflatex"] 1770404303.25804 "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" "main.pdf" "main" 1770404305.47977 0
   "../Q2/denoised_image_huber_prior.png" 1770288038.04724 187254 9efacbc24b0168b507c811e4ad4b108b ""
   "../Q2/denoised_image_logarithmic_prior.png" 1770285169.42287 193391 306af869ef2c68ce4d267f231e5f4163 ""
-  "../Q2/denoised_image_quadratic_prior.png" 1770279712.03879 206663 55f056aefa1f1b6acaa291139070d849 ""
+  "../Q2/denoised_image_quadratic_prior.png" 1770404302.90025 206663 55f056aefa1f1b6acaa291139070d849 ""
   "../Q2/log_posterior_huber_prior.png" 1770288037.97824 18018 4ca6cf0d6e03656d2ad53b66022f34eb ""
   "../Q2/log_posterior_logarithmic_prior.png" 1770285169.35085 20095 3b781a1fa509c3818c65ad0fbbd0bdaa ""
-  "../Q2/log_posterior_quadratic_prior.png" 1770279711.94479 24744 54a70363ee2ad10a289eb24a62dd1c3b ""
+  "../Q2/log_posterior_quadratic_prior.png" 1770404302.83125 29668 cf2505978fe635242a19e1e810ecd87b ""
   "../Q2/noiseless_image.png" 1770268756.27747 222637 b24d763e4d46103de4c681f042ff8f64 ""
   "../Q2/noisy_image.png" 1770268756.10452 241682 b8dd01589b54ef6f2985f17fd079332a ""
   "../Q3/denoised_image_l1_prior_alpha_0.33.png" 1770231969.06546 210165 27dfad656c3383d8ba4a98bca830fb9a ""
@@ -42,7 +42,7 @@
   "../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png" 1770267660.08949 24667 ad16d650e51ba7e4a00c139a10b34e61 ""
   "../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png" 1770267638.44537 25716 7bfcf5bb57933a136465e1c297386f96 ""
   "/etc/texmf/web2c/texmf.cnf" 1725278438.93717 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" 1770288133.53818 20938 b430d189532f3278c30d1dcf6e679be2 ""
+  "/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex" 1770399739.16048 21022 6887a9add16abc255f4a4ba0fae77684 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -230,12 +230,12 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1726230213.06164 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1726230267 8212109 7341c62aa4b067a509ef5fe5fa144f80 ""
-  "main.aux" 1770288137.58327 4190 63a6f0d247b705969362642911d861a6 "pdflatex"
+  "main.aux" 1770404305.26625 4190 63a6f0d247b705969362642911d861a6 "pdflatex"
   "main.bbl" 0 -1 0 "biber main"
-  "main.out" 1770288137.58427 1447 b11787ecb4657502c77c14c8a2535a1b "pdflatex"
-  "main.run.xml" 1770288137.58627 2311 e66a0e3ff336a5af941c7fe634558519 "pdflatex"
-  "main.tex" 1770288133.53818 20938 b430d189532f3278c30d1dcf6e679be2 ""
-  "main.toc" 1770288137.58627 793 a13b55ff5b3a490b6c6ebba75a3608b2 "pdflatex"
+  "main.out" 1770404305.26625 1447 b11787ecb4657502c77c14c8a2535a1b "pdflatex"
+  "main.run.xml" 1770404305.26825 2311 e66a0e3ff336a5af941c7fe634558519 "pdflatex"
+  "main.tex" 1770399739.16048 21022 6887a9add16abc255f4a4ba0fae77684 ""
+  "main.toc" 1770404305.26825 793 a13b55ff5b3a490b6c6ebba75a3608b2 "pdflatex"
   (generated)
   "main.aux"
   "main.bcf"
