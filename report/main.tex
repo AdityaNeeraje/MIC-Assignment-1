@@ -149,25 +149,51 @@ For all parameters, the algorithm hit a stopping criterion after roughly 10-20 i
 \end{figure}
 Note that an additive constant can exist in the log posterior, as terms that were not relevant to the gradient were liberally ignored in the implementation. This should not affect the shape of the graph, however.
 \section{Bayesian Denoising of a Phantom MRI Image}
+
 \begin{enumerate}
-  \item The RRMSE between the noisy and noiseless image is 0.2985791.
-  \item The optimal hyperparameters were found with the aid of Optuna to speed up the search, as well as manual intervention to limit the search space. For learning rate schedules, I experimented with a few common techniques, such as an AdaGrad-style schedule, before observing that a simple harmonic schedule worked very well in practice. 
-   \begin{itemize}
-    \item Logarithmic Prior: I found that Rician noise worked better, with a learning rate of 0.02. Alpha = 0.4 and gamma=0.1, giving an RRMSE of 0.145578. The results of our perturbation experiments are as follows:
+    \item The baseline relative root mean squared error (RRMSE) between the noisy and noiseless phantom MRI images is \textbf{0.2807}.
+
+    \item Optimal hyperparameters were identified using a combination of automated and manual strategies. An initial coarse search was conducted using \textbf{Optuna} to efficiently explore the hyperparameter space, followed by manual refinement to restrict the search to empirically promising regions.  
+
+    Multiple learning-rate schedules were evaluated, including AdaGrad-style adaptive schedules. A simple \emph{harmonic decay} schedule was ultimately selected, as it provided stable convergence and consistently improved reconstruction quality.
+
     \begin{itemize}
-    \item RRMSE with alpha=0.3200: 0.150245
-    \item RRMSE with alpha=0.4800: 0.148887
-    \item RRMSE with gamma=0.0800: 0.146958
-    \item RRMSE with gamma=0.1200: 0.146381
-    \end{itemize}
+        \item \textbf{Comparison of Potential Estimators (RRMSE):}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|l|c|c|}
+                \hline
+                \textbf{Prior} & \textbf{Gaussian Likelihood} & \textbf{Rician Likelihood} \\ \hline
+                Quadratic     & 0.280705 & 0.165514 \\ \hline
+                Huber         & 0.240031 & 0.147110 \\ \hline
+                Logarithmic   & 0.246257 & 0.160016 \\ \hline
+            \end{tabular}
+            \caption{RRMSE comparison across prior and noise model combinations}
+        \end{table}
+
+        \item \textbf{Logarithmic Prior Refinement:}  
+        Further tuning of the Logarithmic prior under a Rician likelihood resulted in improved reconstruction quality. Using a learning rate of \textbf{0.02}, with $\alpha = 0.4$ and $\gamma = 0.1$, the RRMSE was reduced to \textbf{0.1456}.
+
+        To assess robustness, controlled perturbations were applied to $\alpha$ and $\gamma$ while holding other parameters fixed:
+        \begin{itemize}
+            \item $\alpha = 0.32$: RRMSE = 0.150245
+            \item $\alpha = 0.48$: RRMSE = 0.148887
+            \item $\gamma = 0.08$: RRMSE = 0.146958
+            \item $\gamma = 0.12$: RRMSE = 0.146381
+        \end{itemize}
+
+        These results indicate that the selected hyperparameters lie in a stable operating regime, with only modest sensitivity to small perturbations.
     \end{itemize}
 \end{enumerate}
+
 \section{RGB Microscopy Image}
+
 \begin{figure}[H]
     \centering
-    \includegraphics{../Q3/noiseless_image.png}
-    \caption{Noiseless Image}
+    \includegraphics[width=0.5\textwidth]{../Q3/noiseless_image.png}
+    \caption{Reference noiseless RGB microscopy image}
 \end{figure}
+
 \begin{figure}[H]
     \centering
     \includegraphics{../Q3/noisy_image.png}
