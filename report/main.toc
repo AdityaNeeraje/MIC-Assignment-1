@@ -1,0 +1,10 @@
+\contentsline {section}{\numberline {1}Bayesian Denoising of a Brain MRI Image}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Part b}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Part c}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Bayesian Denoising of a Phantom MRI Image}{3}{section.2}%
+\contentsline {section}{\numberline {3}RGB Microscopy Image}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Part 2}{8}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Dictionary Learning on Image Patches}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Part a}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Part b}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Part c}{12}{subsection.4.3}%

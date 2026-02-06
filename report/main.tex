@@ -1,0 +1,393 @@
+\documentclass{article}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[includefoot,bottom=12pt]{geometry}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{derivative}
+
+\geometry{left=1.25in}
+
+\pagestyle{fancy}
+% \fancyhead{}
+% \fancyfoot{}
+
+\makeatletter
+\newcommand*{\centernot}{%
+  \mathpalette\@centernot
+}
+\def\@centernot#1#2{%
+  \mathrel{%
+    \rlap{%
+      \settowidth\dimen@{$\m@th#1{#2}$}%
+      \kern.5\dimen@
+      \settowidth\dimen@{$\m@th#1=$}%
+      \kern-.5\dimen@
+      $\m@th#1\not$%
+    }%
+    {#2}%
+  }%
+}
+\makeatother
+
+\newcommand{\independent}{\perp\mkern-9.5mu\perp}
+\newcommand{\notindependent}{\centernot{\independent}}
+
+% \fancyhead[R]{Neeraje - 23B0940}
+\fancyhead[L]{\leftmark}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\title{MIC Assignment-1}
+
+\author{Aditya Neeraje (23B0940)\\Chaitanyaa Maheshwari (23B0926)}
+
+\date{\today}
+\addbibresource{references.bib}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\pagenumbering{gobble}
+
+\newpage
+
+\pagenumbering{arabic}
+\section{Bayesian Denoising of a Brain MRI Image}
+The original RRMSE between noisy and noiselss data is 0.14242647963234373.\\
+For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.18201958194439913,
+  sigma: 0.10006114595081186,
+  alpha: 0.01747817066097048,
+  gamma: 0.04539578266385791. The results of perturbation experiments are as follows:
+\begin{itemize}
+\item RRMSE after denoising with best hyperparameters: 0.087367808495
+\item RRMSE after denoising with lr = 0.1456156655555193: 0.088185596754
+\item RRMSE after denoising with lr = 0.21842349833327895: 0.087864538592
+\item RRMSE after denoising with sigma = 0.0800489167606495: 0.091133343679
+\item RRMSE after denoising with sigma = 0.12007337514097423: 0.089858337848
+\item RRMSE after denoising with alpha = 0.013982536528776386: 0.088377391347
+\item RRMSE after denoising with alpha = 0.020973804793164578: 0.088191700110
+\item RRMSE after denoising with gamma = 0.03631662613108633: 0.088614494438
+\item RRMSE after denoising with gamma = 0.05447493919662949: 0.087749737734
+\end{itemize}
+For logarithmic MRF Prior, the optimal hyperparameters were found to be: 
+  lr: 0.15519477595362988,
+  sigma: 0.10007340065552417,
+  alpha: 0.0183694892911484,
+  gamma: 0.09655837539434518,
+    The results of perturbation experiments are as follows:
+\begin{itemize}
+    \item RRMSE after denoising with best hyperparameters: 0.089066486136
+    \item RRMSE after denoising with lr = 0.1241558207629039: 0.089168406536
+    \item RRMSE after denoising with lr = 0.18623373114435585: 0.089089026582
+    \item RRMSE after denoising with sigma = 0.08005872052441934: 0.093702200653
+    \item RRMSE after denoising with sigma = 0.120088080786629: 0.091536742534
+    \item RRMSE after denoising with alpha = 0.014695591432918721: 0.090074382283
+    \item RRMSE after denoising with alpha = 0.02204338714937808: 0.089648401650
+    \item RRMSE after denoising with gamma = 0.07724670031547615: 0.100505179454
+    \item RRMSE after denoising with gamma = 0.11587005047321422: 0.089634912736
+\end{itemize}
+For Quadratic MRF Prior, the optimal hyperparameters were found to be:  lr: 0.01, sigma: 0.10631079610543756, alpha: 0.10951418341396571, gamma: 0.12842632730587175.
+The results of perturbation experiments are as follows:
+\begin{itemize}
+    \item RRMSE after denoising with best hyperparameters: 0.096212139965
+    \item RRMSE after denoising with sigma = 0.08504863688435005: 0.099703972997
+    \item RRMSE after denoising with sigma = 0.12757295532652507: 0.098373401967
+    \item RRMSE after denoising with alpha = 0.08761134673117257: 0.097028310483
+    \item RRMSE after denoising with alpha = 0.13141702009675885: 0.096747020996
+    \item RRMSE after denoising with gamma = 0.1027410618446974: 0.096212139965
+    \item RRMSE after denoising with gamma = 0.15411159276704609: 0.096212139965
+    \item RRMSE after denoising with lr = 0.008: 0.096299001249
+    \item RRMSE after denoising with lr = 0.012: 0.096275660343
+\end{itemize}
+For all parameters, the algorithm hit a stopping criterion after roughly 10-20 iterations. All runs had an upper bound of 100 iterations, but this was irrelevant since the stopping criterion was hit much earlier. The code for the same can be found in Q2/Q2\_Quad.py.\\
+\subsection{Part b}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \subcaptionbox{Noiseless Image}{
+            \includegraphics[width=0.28\textwidth]{../Q2/noiseless_image.png}
+        } &
+        \subcaptionbox{Noisy Image}{
+            \includegraphics[width=0.28\textwidth]{../Q2/noisy_image.png}
+        } &
+        \subcaptionbox{Denoised (Huber MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q2/denoised_image_huber_prior.png}
+        } \\[0.5em]
+        \subcaptionbox{Denoised (Logarithmic MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q2/denoised_image_logarithmic_prior.png}
+        } &
+        \subcaptionbox{Denoised (Quadratic MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q2/denoised_image_quadratic_prior.png}
+        } &
+    \end{tabular}
+    \caption{Comparison of noiseless, noisy, and denoised images using different MRF priors}
+\end{figure}
+\subsection{Part c}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \subcaptionbox{Huber MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q2/log_posterior_huber_prior.png}
+        } &
+        \subcaptionbox{Logarithmic MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q2/log_posterior_logarithmic_prior.png}
+        } &
+        \subcaptionbox{Quadratic MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q2/log_posterior_quadratic_prior.png}
+        }
+    \end{tabular}
+    \caption{Log-posterior evolution over iterations for different MRF priors}
+\end{figure}
+Note that an additive constant can exist in the log posterior, as terms that were not relevant to the gradient were liberally ignored in the implementation. This should not affect the shape of the graph, however.
+\section{Bayesian Denoising of a Phantom MRI Image}
+\begin{enumerate}
+  \item The RRMSE between the noisy and noiseless image is 0.2985791.
+  \item The optimal hyperparameters were found with the aid of Optuna to speed up the search, as well as manual intervention to limit the search space. For learning rate schedules, I experimented with a few common techniques, such as an AdaGrad-style schedule, before observing that a simple harmonic schedule worked very well in practice. 
+   \begin{itemize}
+    \item Logarithmic Prior: I found that Rician noise worked better, with a learning rate of 0.02. Alpha = 0.4 and gamma=0.1, giving an RRMSE of 0.145578. The results of our perturbation experiments are as follows:
+    \begin{itemize}
+    \item RRMSE with alpha=0.3200: 0.150245
+    \item RRMSE with alpha=0.4800: 0.148887
+    \item RRMSE with gamma=0.0800: 0.146958
+    \item RRMSE with gamma=0.1200: 0.146381
+    \end{itemize}
+    \end{itemize}
+\end{enumerate}
+\section{RGB Microscopy Image}
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/noiseless_image.png}
+    \caption{Noiseless Image}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/noisy_image.png}
+    \caption{Noisy Image}
+\end{figure}
+For the algorithm, I tried a variety of learning rate schedules. One idea was to start off with lr=1 or 100, and use Armijo backtracking. In most cases, this led to the lr in the first few steps starting at around 0.01, and going down to around 0.0001 after 100 iterations. However, since this led to the algorithm being very slow, I tried a harmonic schedule, breaking from the loop if the log\_posterior increases. Starting with an lr of around 0.01 means it is in practice similar to what we'd have gotten using Armijo backtracking, and if it does break, the learning rates found by Armijo backtracking thereafter would be small enough that I choose to ignore the iterations needed for convergence thereafter (note that the learning rate is already harmonically annealed, so this break, if it occurs, would occur after 200+ iterations).  
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_square_quadratic.png}
+    \caption{Denoised Image using Square Quadratic Prior}
+\end{figure}
+The hyperparameters used for Square Quadratic prior were: num\_iterations=13, lr=0.02, alpha=0.007. The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.16990873043475013
+  \item Testing num\_iterations=10.4: RRMSE=0.17009320070607142 (In implementation, int() is used, so this is equivalent to num\_iterations=10. Same holds for other reported iterations below)
+  \item Testing num\_iterations=15.6: RRMSE=0.16997032019638075
+  \item Testing lr=0.016: RRMSE=0.17009265202872942
+  \item Testing lr=0.024: RRMSE=0.17004137576117767
+  \item Testing alpha=0.0056: RRMSE=0.1699087402612248
+  \item Testing alpha=0.0084: RRMSE=0.16990874126397598
+\end{itemize}
+The code for the same can be found in Q3/Q3.py.
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_quadratic.png}
+    \caption{Denoised Image using Quadratic Prior}
+\end{figure}
+The hyperparameters used for Quadratic prior were: num\_iterations=200, lr=0.005, alpha=0.75. The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.16791673891407824
+  \item Testing num\_iterations=160.0: RRMSE=0.16792972304809856
+  \item num\_iterations=240.0: RRMSE=0.16791673891407824 (same as optimal, since a stopping criterion was hit before 200 iterations)
+  \item Testing lr=0.004: RRMSE=0.1680409007677516
+  \item Testing lr=0.006: RRMSE=0.16791945279249548
+  \item Testing alpha=0.6: RRMSE=0.16905218722239362
+  \item Testing alpha=0.9: RRMSE=0.17197550657716698
+\end{itemize}
+The code for the same can be found in Q3/Q3\_Armijo.py.
+\begin{figure}[H]
+    \centering
+    \includegraphics{../Q3/denoised_image_l1_prior_alpha_0.33.png}
+    \caption{Denoised Image using L1 Prior}
+\end{figure}
+The hyperparameters used for L1 prior were num\_iterations=16, lr=0.005, alpha=0.33. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
+The results of perturbation experiments are as follows:
+\begin{itemize}
+  \item Optimal parameters: RRMSE = 0.17042171595367905
+  \item Testing num\_iterations=12.8: RRMSE=0.17071966176927095
+  \item num\_iterations=19.2: RRMSE=0.1705487833136559
+  \item Testing lr=0.004: RRMSE=0.1706526352724471
+  \item Testing lr=0.006: RRMSE=0.17061182760920562
+  \item Testing alpha=0.264: RRMSE=0.1704814069288104
+  \item Testing alpha=0.396: RRMSE=0.17046985201089676
+\end{itemize}
+The code for the same can be found in Q3/Q3\_L1.py.
+\subsection{Part 2}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_square_quadratic_prior.png}
+    \caption{Log Posterior over Iterations (Square Quadratic Prior)}
+
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_quadratic_prior.png}
+    \caption{Log Posterior over Iterations (Quadratic Prior)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{../Q3/log_posterior_l1_prior.png}
+    \caption{Log Posterior over Iterations (L1 Prior)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\textwidth]{../Q3/log_posterior_l1_prior_left_for_more_iters.png}
+    \caption{Log Posterior over Iterations (L1 Prior - More Iterations, only for comparison)}
+\end{figure}
+\printbibliography
+\section{Dictionary Learning on Image Patches}
+\subsection{Part a}
+I use the standard solution to the least squares problem to compute D given r, X (with appropriate adjustments for numerical stability, like taking the moore-penrose pseudoinverse). D is then normalized to have unit norm columns.\\F
+For computing the sparse codes given D, I use proximal gradient descent since it can handle non-differentiable objective functions and is thus better for some regularized problems. That appears to be empirically supported in this assignment as well.\\
+The top 20\% of patches with high std are taken by me for training, since the low variance patches are likely easy to model (even setting all coefficients to 0 would give a reconstruction that does not contribute much to the loss), and would thus not contribute much to learning a good dictionary. This gave a good balance of training time and observed performance (comparable performance was observed with p=0.8 and almost 90\% of patches taken in training, but this was much slower to train).
+\subsection{Part b}
+Let us consider the objective function as the rrmse on the patches themselves, since this is what we are optimizing for in our iterative algorithm.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{../Q4/dictionary_atoms_orig_lambda0.1.png}
+    \caption{Original dictionary atoms (normalized random image)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/dictionary_atoms_p0.8_lambda0.1.png}
+        \caption{$p = 0.8$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/dictionary_atoms_p1.2_lambda0.1.png}
+        \caption{$p = 1.2$}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/dictionary_atoms_p1.6_lambda0.1.png}
+        \caption{$p = 1.6$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/dictionary_atoms_p2.0_lambda0.1.png}
+        \caption{$p = 2.0$}
+    \end{subfigure}
+
+    \caption{Learned dictionary atoms for different values of $p$ ($\lambda = 0.1$)}
+\end{figure}
+For low p, each patch uses very few atoms, so atoms can be used to model very specific features of the image, such as a particular edge that might be repeated multiple times in the image or a particular texture. For high p, each patch uses more atoms, and each atom participates in more patches, so atoms are used to model more general features of the image, making them a lot more blurry. Individual atoms can also perhaps afford to model some more noise, since their negative contribution might be cancelled out by contributions from other atoms, which is less likely with very sparse codes. 
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/reconstruction_error_p0.8_lambda0.1.png}
+        \caption{$p=0.8$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/reconstruction_error_p1.2_lambda0.1.png}
+        \caption{$p=1.2$}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/reconstruction_error_p1.6_lambda0.1.png}
+        \caption{$p=1.6$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/reconstruction_error_p2.0_lambda0.1.png}
+        \caption{$p=2.0$}
+    \end{subfigure}
+
+    \caption{RRMSE vs Iterations for different values of $p$ ($\lambda = 0.1$)}
+\end{figure}
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png}
+        \caption{$p=0.8$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png}
+        \caption{$p=1.2$}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png}
+        \caption{$p=1.6$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png}
+        \caption{$p=2.0$}
+    \end{subfigure}
+
+    \caption{Histograms of sparse coefficients for different values of $p$ ($\lambda = 0.1$)}
+\end{figure}
+You expect a greater drop-off in the number of high coefficients with larger p, since they penalize larger coefficients a lot more than smaller coefficients. At the same time, you expect the number of very small coefficients (say, the coefficients in the first 5 bins) to be roughly equal if p is high, since these coefficients will have very small gradients, and are thus nearly unaffected by the regularization. Whereas with low p (especially in the extreme case p=0), these coefficients will be pushed to 0 since they do not contribute much to the MSE but do contribute significantly enough to the regularization term.\\
+Both of these are observed in the plots above, with around $10^7$ features being pushed to the first bin for all values of p, and for low p the second bin has $10^5$ features, whereas for high p the second bin has $10^6$ features. And the higher p values see a sharp dropoff (p=2 has few coefficients above 1.75, whereas p=1.2 has coefficients up to a little beyond 3 in magnitude) as the magnitude of features increases, whereas the lower p values do not distinctly display this trend, as expected. Interestingly, the maximum feature value for p=0.8 is also quite low. I feel this is because the coefficients initially start off at 0, and with p=0.8 it is very hard to accumulate enough of a gradient for higher values to be pushed higher, as compared with p=1.2 or p=1.6.\\
+The code for  all this resides in Q4.py.
+\subsection{Part c}
+Algorithmically, I can pose this as $\text{argmin}_r \sum_{i=1}^I ||x_i-Dr_i||_2^2+\lambda||r_i||_p^p$, for the same $\lambda$ and p for which D was learnt. Keep in mind that D is fixed here, and $x_i$'s iterate over all the patches of the noisy image. At every point (i,j) by taking the average of all predicted voxel values from predicted patches which cover that point, I can get a good reconstruction.\\
+The below graph displays the RRMSE between the patches created by the dictionary, and the patches sourced from the noisy image. Note that this is close to, and slightly higher than the RRMSE one would get if we were to compute the RRMSE between the noisy image and the complete reconstructed image at every iteration, but I considered this to be closer to the actual objective function being optimized, and thus more appropriate to plot. Any difference between the two values is only due to the points on the edge, and due to the fact that when patches are averaged, they result in a better estimate of the true value of a pixel (reducing the error slightly, in empirical observations).
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png}
+        \caption{RRMSE vs Iterations}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/noisy_image_p0.8_lambda0.1.png}
+        \caption{Noisy Image}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/reconstructed_noisy_p0.8_lambda0.1.png}
+        \caption{Reconstructed Image}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../Q4/original_image_p0.8_lambda0.1.png}
+        \caption{Original Image}
+    \end{subfigure}
+
+    \caption{Reconstructing a noisy image ($p=0.8$, $\lambda=0.1$)}
+\end{figure}
+The RRMSE between the noisy image and the reconstructed image is 0.285816, the RRMSE between the original image and the reconstructed image is 0.101254, and the RRMSE between the original image and the noisy image is 0.334762.\\
+\end{document}
