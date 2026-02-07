@@ -39,7 +39,8 @@
 # plot_data = completed[param_cols + ['value']].rename(columns=rename_dict)
 
 # print(f"\nPlot data shape: {plot_data.shape}")
-# print(f"Columns: {plot_data.columns.tolist()}")
+# print(f"Columns: {plot_data.columns.tolist()}")d matplotlib. Here’s a step-by-step guide tailored to your MRI phantom example:
+
 
 # # Create pairplot
 # print("\nCreating pairplot...")

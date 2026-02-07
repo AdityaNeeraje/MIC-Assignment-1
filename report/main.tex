@@ -61,11 +61,159 @@
 \newpage
 
 \pagenumbering{arabic}
+\section{Bayesian Denoising of a Phantom MRI Image}
+
+\begin{enumerate}
+    \item The baseline relative root mean squared error (RRMSE) between the noisy and noiseless phantom MRI images is \textbf{0.2807}.
+
+    \item Optimal hyperparameters were identified using a combination of automated and manual strategies. An initial coarse search was conducted using \textbf{Optuna} to efficiently explore the hyperparameter space, with manual refinement to restrict the search to empirically promising regions.  
+
+    Multiple learning-rate schedules were evaluated, including AdaGrad-style adaptive schedules. A simple \emph{harmonic decay} schedule was ultimately selected.
+
+%     \begin{itemize}
+%         \item \textbf{Comparison of Potential Estimators (RRMSE):}
+%         \begin{table}[H]
+%             \centering
+%             \begin{tabular}{|l|c|c|}
+%                 \hline
+%                 \textbf{Prior} & \textbf{Gaussian Likelihood} \\ \hline
+%                 Quadratic     & 0.280705 & 0.165514 \\ \hline
+%                 Huber         & 0.240031 & 0.147110 \\ \hline
+%                 Logarithmic   & 0.246257 & 0.160016 \\ \hline
+%             \end{tabular}
+%             \caption{RRMSE comparison across prior and noise model combinations}
+%         \end{table}
+% \begin{figure}[H]
+%     \centering
+
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_QUADRATIC_GAUSSIAN_1000iters.png}
+%     \caption*{Quadratic prior + Gaussian noise}
+
+%     \vspace{0.6em}
+
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_QUADRATIC_RICIAN_1000iters.png}
+%     \caption*{Quadratic prior + Rician noise}
+
+%     \vspace{0.6em}
+
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_HUBER_GAUSSIAN_1000iters.png}
+%     \caption*{Huber prior + Gaussian noise}
+
+%     \vspace{0.6em}
+% \end{figure}
+% \begin{figure}[H]
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_HUBER_RICIAN_1000iters.png}
+%     \caption*{Huber prior + Rician noise}
+
+%     \vspace{0.6em}
+
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_LOGARITHMIC_GAUSSIAN_1000iters.png}
+%     \caption*{Logarithmic prior + Gaussian noise}
+
+%     \vspace{0.6em}
+
+%     \includegraphics[width=0.9\textwidth]{../Q1/denoised_results_final_1000/final_LOGARITHMIC_RICIAN_1000iters.png}
+%     \caption*{Logarithmic prior + Rician noise}
+
+%     \caption{Denoised results using different MRF priors and noise models}
+%     \label{fig:q1-denoised}
+% \end{figure}
+
+
+    %     \item \textbf{Logarithmic Prior Refinement:}  
+    %     Further tuning of the Logarithmic prior under a Rician likelihood resulted in improved reconstruction quality. Using a learning rate of \textbf{0.02}, with $\alpha = 0.4$ and $\gamma = 0.1$, the RRMSE was reduced to \textbf{0.1456}.
+
+    %     To assess robustness, controlled perturbations were applied to $\alpha$ and $\gamma$ while holding other parameters fixed:
+    %     \begin{itemize}
+    %         \item $\alpha = 0.32$: RRMSE = 0.150245
+    %         \item $\alpha = 0.48$: RRMSE = 0.148887
+    %         \item $\gamma = 0.08$: RRMSE = 0.146958
+    %         \item $\gamma = 0.12$: RRMSE = 0.146381
+    %     \end{itemize}
+    % \end{itemize}
+% \end{enumerate}
+
+For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.2645949797,
+  sigma: 0.07773054652185554,
+  alpha: 0.004127518317504036,
+  gamma: 0.025821275967781856. The results of perturbation experiments are as follows:
+\begin{itemize}
+\item RRMSE after denoising with best hyperparameters: 0.066247510340
+\item RRMSE after denoising with lr = 0.27517877892029957: 0.066214540489 (manually verified that the log posterior is non-increasing)
+\item RRMSE after denoising with lr = 0.41276816838044933: 0.079426988351
+\item RRMSE after denoising with sigma = 0.062184437217484435: 0.108653294028
+\item RRMSE after denoising with sigma = 0.09327665582622664: 0.075825138421
+\item RRMSE after denoising with alpha = 0.003302014654003229: 0.067399135222
+\item RRMSE after denoising with alpha = 0.0049530219810048435: 0.068345722820
+\item RRMSE after denoising with gamma = 0.020657020774225487: 0.066561298179
+\item RRMSE after denoising with gamma = 0.030985531161338224: 0.069234072889
+\end{itemize}
+For DA MRF Prior,   i got the parameters as lr: 1.0368, sigma: 0.08751916857976717, alpha: 0.0007714702889551276, gamma: 0.0039321600000000005
+\begin{itemize}
+\item RRMSE after denoising with best hyperparameters: 0.065302232558
+\item RRMSE after denoising with lr = 0.82944: 0.065790517332
+\item RRMSE after denoising with lr = 1.24416: 0.065628631866
+\item RRMSE after denoising with sigma = 0.07001533486381374: 0.077780210121
+\item RRMSE after denoising with sigma = 0.1050230022957206: 0.085387588568
+\item RRMSE after denoising with alpha = 0.0006171762311641022: 0.065450825977
+\item RRMSE after denoising with alpha = 0.0009257643467461531: 0.068911465162
+\item RRMSE after denoising with gamma = 0.0031457280000000004: 0.068902491200
+\item RRMSE after denoising with gamma = 0.004718592000000001: 0.065577460316
+\end{itemize}
+For Quadratic MRF Prior, the optimal hyperparameters were found to be:  lr: 0.09108311865894055, sigma: 0.08871789706979648, alpha: 0.10370780549024113. The results of perturbation experiments are as follows:
+\begin{itemize}
+\item RRMSE after denoising with best hyperparameters: 0.185399712677
+\item RRMSE after denoising with lr = 0.07286649492715244: 0.185405072490
+\item RRMSE after denoising with lr = 0.10929974239072865: 0.185395477880
+\item RRMSE after denoising with sigma = 0.07097431765583719: 0.205031884603
+\item RRMSE after denoising with sigma = 0.10646147648375577: 0.192026766614
+\item RRMSE after denoising with alpha = 0.08296624439219291: 0.177543484956
+\item RRMSE after denoising with alpha = 0.12444936658828934: 0.191138680453
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \subcaptionbox{Noiseless Image}{
+            \includegraphics[width=0.28\textwidth]{../Q1/noiseless_image.png}
+        } &
+        \subcaptionbox{Noisy Image}{
+            \includegraphics[width=0.28\textwidth]{../Q1/noisy_image.png}
+        } &
+        \subcaptionbox{Denoised (Huber MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q1/denoised_image_huber_prior.png}
+        } \\[0.5em]
+        \subcaptionbox{Denoised (Discontinuity Adaptive MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q1/denoised_image_logarithmic_prior.png}
+        } &
+        \subcaptionbox{Denoised (Quadratic MRF)}{
+            \includegraphics[width=0.28\textwidth]{../Q1/denoised_image_quadratic_prior.png}
+        } &
+    \end{tabular}
+    \caption{Comparison of noiseless, noisy, and denoised images using different MRF priors}
+\end{figure}
+\subsection{Part c}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{ccc}
+        \subcaptionbox{Huber MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q1/log_posterior_huber_prior.png}
+        } &
+        \subcaptionbox{Discontinuity Adaptive MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q1/log_posterior_logarithmic_prior.png}
+        } &
+        \subcaptionbox{Quadratic MRF Prior}{
+            \includegraphics[width=0.28\textwidth]{../Q1/log_posterior_quadratic_prior.png}
+        }
+    \end{tabular}
+    \caption{Log-posterior evolution over iterations for different MRF priors}
+\end{figure}
+
+
 \section{Bayesian Denoising of a Brain MRI Image}
 The original RRMSE between noisy and noiselss data is 0.14242647963234373.\\
 For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.18201958194439913,
   sigma: 0.10006114595081186,
-  1-alpha: 0.01747817066097048,
+  alpha: 0.01747817066097048,
   gamma: 0.04539578266385791. The results of perturbation experiments are as follows:
 \begin{itemize}
 \item RRMSE after denoising with best hyperparameters: 0.087367808495
@@ -73,15 +221,15 @@ For Huber MRF Prior, the optimal hyperparameters were found to be:   lr: 0.18201
 \item RRMSE after denoising with lr = 0.21842349833327895: 0.087864538592
 \item RRMSE after denoising with sigma = 0.0800489167606495: 0.091133343679
 \item RRMSE after denoising with sigma = 0.12007337514097423: 0.089858337848
-\item RRMSE after denoising with 1-alpha = 0.013982536528776386: 0.088377391347
-\item RRMSE after denoising with 1-alpha = 0.020973804793164578: 0.088191700110
+\item RRMSE after denoising with alpha = 0.013982536528776386: 0.088377391347
+\item RRMSE after denoising with alpha = 0.020973804793164578: 0.088191700110
 \item RRMSE after denoising with gamma = 0.03631662613108633: 0.088614494438
 \item RRMSE after denoising with gamma = 0.05447493919662949: 0.087749737734
 \end{itemize}
 For Discontinuity Adaptive MRF Prior, the optimal hyperparameters were found to be: 
   lr: 0.15519477595362988,
   sigma: 0.10007340065552417,
-  1-alpha: 0.0183694892911484,
+  alpha: 0.0183694892911484,
   gamma: 0.09655837539434518,
     The results of perturbation experiments are as follows:
 \begin{itemize}
@@ -90,8 +238,8 @@ For Discontinuity Adaptive MRF Prior, the optimal hyperparameters were found to 
     \item RRMSE after denoising with lr = 0.18623373114435585: 0.089089026582
     \item RRMSE after denoising with sigma = 0.08005872052441934: 0.093702200653
     \item RRMSE after denoising with sigma = 0.120088080786629: 0.091536742534
-    \item RRMSE after denoising with 1-alpha = 0.014695591432918721: 0.090074382283
-    \item RRMSE after denoising with 1-alpha = 0.02204338714937808: 0.089648401650
+    \item RRMSE after denoising with alpha = 0.014695591432918721: 0.090074382283
+    \item RRMSE after denoising with alpha = 0.02204338714937808: 0.089648401650
     \item RRMSE after denoising with gamma = 0.07724670031547615: 0.100505179454
     \item RRMSE after denoising with gamma = 0.11587005047321422: 0.089634912736
 \end{itemize}
@@ -101,14 +249,15 @@ The results of perturbation experiments are as follows:
     \item RRMSE after denoising with best hyperparameters: 0.096212139965
     \item RRMSE after denoising with sigma = 0.08504863688435005: 0.099703972997
     \item RRMSE after denoising with sigma = 0.12757295532652507: 0.098373401967
-    \item RRMSE after denoising with 1-alpha = 0.08761134673117257: 0.097028310483
-    \item RRMSE after denoising with 1-alpha = 0.13141702009675885: 0.096747020996
+    \item RRMSE after denoising with alpha = 0.08761134673117257: 0.097028310483
+    \item RRMSE after denoising with alpha = 0.13141702009675885: 0.096747020996
     \item RRMSE after denoising with gamma = 0.1027410618446974: 0.096212139965
     \item RRMSE after denoising with gamma = 0.15411159276704609: 0.096212139965
     \item RRMSE after denoising with lr = 0.008: 0.096299001249
     \item RRMSE after denoising with lr = 0.012: 0.096275660343
 \end{itemize}
-For all parameters, the algorithm hit a stopping criterion after roughly 10-20 iterations. All runs had an upper bound of 100 iterations, but this was irrelevant since the stopping criterion was hit much earlier. The code for the same can be found in Q2/Q2\_Quad.py.\\
+% For all parameters, the algorithm hit a stopping criterion after roughly 10-20 iterations. All runs had an upper bound of 100 iterations, but this was irrelevant since the stopping criterion was hit much earlier. 
+The code for the same can be found in Q2/Q2\_Quad.py.\\
 \subsection{Part b}
 \begin{figure}[H]
     \centering
@@ -148,26 +297,14 @@ For all parameters, the algorithm hit a stopping criterion after roughly 10-20 i
     \caption{Log-posterior evolution over iterations for different MRF priors}
 \end{figure}
 Note that an additive constant can exist in the log posterior, as terms that were not relevant to the gradient were liberally ignored in the implementation. This should not affect the shape of the graph, however.
-\section{Bayesian Denoising of a Phantom MRI Image}
-\begin{enumerate}
-  \item The RRMSE between the noisy and noiseless image is 0.2985791.
-  \item The optimal hyperparameters were found with the aid of Optuna to speed up the search, as well as manual intervention to limit the search space. For learning rate schedules, I experimented with a few common techniques, such as an AdaGrad-style schedule, before observing that a simple harmonic schedule worked very well in practice. 
-   \begin{itemize}
-    \item Discontinuity Adaptive Prior: I found that Rician noise worked better, with a learning rate of 0.02. 1-Alpha = 0.4 and gamma=0.1, giving an RRMSE of 0.145578. The results of our perturbation experiments are as follows:
-    \begin{itemize}
-    \item RRMSE with 1-alpha=0.3200: 0.150245
-    \item RRMSE with 1-alpha=0.4800: 0.148887
-    \item RRMSE with gamma=0.0800: 0.146958
-    \item RRMSE with gamma=0.1200: 0.146381
-    \end{itemize}
-    \end{itemize}
-\end{enumerate}
 \section{RGB Microscopy Image}
+
 \begin{figure}[H]
     \centering
-    \includegraphics{../Q3/noiseless_image.png}
-    \caption{Noiseless Image}
+    \includegraphics[width=0.5\textwidth]{../Q3/noiseless_image.png}
+    \caption{Reference noiseless RGB microscopy image}
 \end{figure}
+
 \begin{figure}[H]
     \centering
     \includegraphics{../Q3/noisy_image.png}
@@ -176,74 +313,64 @@ Note that an additive constant can exist in the log posterior, as terms that wer
 For the algorithm, I tried a variety of learning rate schedules. One idea was to start off with lr=1 or 100, and use Armijo backtracking. In most cases, this led to the lr in the first few steps starting at around 0.01, and going down to around 0.0001 after 100 iterations. However, since this led to the algorithm being very slow, I tried a harmonic schedule, breaking from the loop if the log\_posterior increases. Starting with an lr of around 0.01 means it is in practice similar to what we'd have gotten using Armijo backtracking, and if it does break, the learning rates found by Armijo backtracking thereafter would be small enough that I choose to ignore the iterations needed for convergence thereafter (note that the learning rate is already harmonically annealed, so this break, if it occurs, would occur after 200+ iterations).  
 \begin{figure}[H]
     \centering
-    \includegraphics{../Q3/denoised_image_square_quadratic.png}
+    \includegraphics{../Q3/denoised_image_quadratic_prior_alpha_0.33.png}
     \caption{Denoised Image using Square Quadratic Prior}
 \end{figure}
-The hyperparameters used for Square Quadratic prior were: num\_iterations=13, lr=0.02, 1-alpha=0.007. The results of perturbation experiments are as follows:
+The hyperparameters used for Square Quadratic prior were: num\_iterations=63, lr=0.004194282736081958, alpha=5.926088734797857e-07. The results of perturbation experiments are as follows:
 \begin{itemize}
-  \item Optimal parameters: RRMSE = 0.16990873043475013
-  \item Testing num\_iterations=10.4: RRMSE=0.17009320070607142 (In implementation, int() is used, so this is equivalent to num\_iterations=10. Same holds for other reported iterations below)
-  \item Testing num\_iterations=15.6: RRMSE=0.16997032019638075
-  \item Testing lr=0.016: RRMSE=0.17009265202872942
-  \item Testing lr=0.024: RRMSE=0.17004137576117767
-  \item Testing 1-alpha=0.0056: RRMSE=0.1699087402612248
-  \item Testing 1-alpha=0.0084: RRMSE=0.16990874126397598
-\end{itemize}
+    \item RRMSE after denoising with best hyperparameters: 0.04796005208113646
+\item RRMSE after denoising with num\_iterations = 50.400000000000006: 0.048570929814
+\item RRMSE after denoising with num\_iterations = 75.6: 0.048023312856
+\item RRMSE after denoising with lr = 0.0033554261888655667: 0.049033495290
+\item RRMSE after denoising with lr = 0.00503313928329835: 0.048245255813
+\item RRMSE after denoising with alpha = 4.7408709878382855e-07: 0.047960051847  (ignoring such small differences)
+\item RRMSE after denoising with alpha = 7.111306481757428e-07: 0.047960052274\end{itemize}
 The code for the same can be found in Q3/Q3.py.
 \begin{figure}[H]
     \centering
-    \includegraphics{../Q3/denoised_image_quadratic.png}
+    \includegraphics{../Q3/denoised_image_quadratic_prior_alpha_0.33.png}
     \caption{Denoised Image using Quadratic Prior}
 \end{figure}
-The hyperparameters used for Quadratic prior were: num\_iterations=200, lr=0.005, 1-alpha=0.75. The results of perturbation experiments are as follows:
+The hyperparameters used for Quadratic prior were: lr=0.01613117452328496, alpha=0.01689214443618484. The results of perturbation experiments are as follows:
 \begin{itemize}
-  \item Optimal parameters: RRMSE = 0.16791673891407824
-  \item Testing num\_iterations=160.0: RRMSE=0.16792972304809856
-  \item num\_iterations=240.0: RRMSE=0.16791673891407824 (same as optimal, since a stopping criterion was hit before 200 iterations)
-  \item Testing lr=0.004: RRMSE=0.1680409007677516
-  \item Testing lr=0.006: RRMSE=0.16791945279249548
-  \item Testing 1-alpha=0.6: RRMSE=0.16905218722239362
-  \item Testing 1-alpha=0.9: RRMSE=0.17197550657716698
-\end{itemize}
+  \item Optimal parameters: RRMSE = 0.04438570974702789
+\item RRMSE after denoising with lr = 0.012904939618627967: 0.143853018960
+\item RRMSE after denoising with lr = 0.01935740942794195: 0.044971946744
+\item RRMSE after denoising with alpha = 0.013513715548947872: 0.044423233234
+\item RRMSE after denoising with alpha = 0.020270573323421807: 0.156712672522\end{itemize}
 The code for the same can be found in Q3/Q3\_Armijo.py.
 \begin{figure}[H]
     \centering
     \includegraphics{../Q3/denoised_image_l1_prior_alpha_0.33.png}
     \caption{Denoised Image using L1 Prior}
 \end{figure}
-The hyperparameters used for L1 prior were num\_iterations=16, lr=0.005, 1-alpha=0.33. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
+The hyperparameters used for L1 prior were num\_iterations=80, lr=0.01, alpha=0.9. This prior consistently underperforms the other priors, but it is the only one where edges haven't been blurred. This is presumably since the gradient of the L1 loss function does not penalize a large difference as much as the other priors do (quadratic priors would heavily penalize large differences, while not pushing small differences to be 0, leading to blurring). At the same time, small differences are pushed to 0 if possible, leading to voxels which are not separated by an edge coming closer to each other in value, making the contrast at an edge even clearer.\\
 The results of perturbation experiments are as follows:
 \begin{itemize}
-  \item Optimal parameters: RRMSE = 0.17042171595367905
-  \item Testing num\_iterations=12.8: RRMSE=0.17071966176927095
-  \item num\_iterations=19.2: RRMSE=0.1705487833136559
-  \item Testing lr=0.004: RRMSE=0.1706526352724471
-  \item Testing lr=0.006: RRMSE=0.17061182760920562
-  \item Testing 1-alpha=0.264: RRMSE=0.1704814069288104
-  \item Testing 1-alpha=0.396: RRMSE=0.17046985201089676
-\end{itemize}
+    \item RRMSE after denoising with best hyperparameters: 0.04808101829818612
+\item RRMSE after denoising with num\_iterations = 64.0: 0.048184723718
+\item RRMSE after denoising with num\_iterations = 96.0: 0.048415540040
+\item RRMSE after denoising with lr = 0.008: 0.048526911661
+\item RRMSE after denoising with lr = 0.012: 0.048738597763
+\item RRMSE after denoising with alpha = 0.7200000000000001: 0.070059575334
+\item RRMSE after denoising with alpha = 1.08: 0.183784974082\end{itemize}
 The code for the same can be found in Q3/Q3\_L1.py.
 \subsection{Part 2}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_square_quadratic_prior.png}
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png}
     \caption{Log Posterior over Iterations (Square Quadratic Prior)}
 
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_quadratic_prior.png}
+    \includegraphics[width=0.4\textwidth]{../Q3/log_posterior_quadratic_prior_left_for_more_iters.png}
     \caption{Log Posterior over Iterations (Quadratic Prior)}
 \end{figure}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.35\textwidth]{../Q3/log_posterior_l1_prior.png}
+    \includegraphics[width=0.35\textwidth]{../Q3/log_posterior_l1_prior_left_for_more_iters.png}
     \caption{Log Posterior over Iterations (L1 Prior)}
-\end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.2\textwidth]{../Q3/log_posterior_l1_prior_left_for_more_iters.png}
-    \caption{Log Posterior over Iterations (L1 Prior - More Iterations, only for comparison)}
 \end{figure}
 \printbibliography
 \section{Dictionary Learning on Image Patches}

@@ -21,6 +21,9 @@ class NoisePriorType(Enum):
     GAUSSIAN = 1
     RICIAN = 2
 
+class NoisePriorType(Enum):
+    GAUSSIAN = 1
+    RICIAN = 2
 def rrmse(true_image, predicted_image):
     return np.sqrt((np.sum((np.abs(true_image) - np.abs(predicted_image))**2))/(np.sum(np.abs(true_image)**2)))
 

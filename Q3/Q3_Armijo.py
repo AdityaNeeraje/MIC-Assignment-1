@@ -11,6 +11,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 file = h5py.File('../data/assignmentImageDenoising_microscopy.mat', 'r')
 noiseless_image = np.array(file['microscopyImageOrig']).transpose(1,2,0)
 noisy_image = np.array(file['microscopyImageNoisyScale350sigma0point06']).transpose(1,2,0)
+noisy_image = noisy_image[:, :, [2, 1, 0]]
 
 noisy_image = noisy_image/255
 noiseless_image = noiseless_image/255
@@ -180,7 +181,7 @@ def denoise_image(img_noisy, prior_type, noise_prior_type=NoisePriorType.GAUSSIA
         grad_squared_sum += posterior_derivative**2
         log_posterior = np.sum(prior) + np.sum(noise_prior)
         log_posteriors.append(log_posterior)
-        if (abs(log_posterior - prev_log_posterior) < 10):
+        if (abs(log_posterior - prev_log_posterior) < 0.01):
             print("Stopping criterion met")
             break
         else:
@@ -214,35 +215,105 @@ import optuna
 # study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping_armijo", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping_armijo.db")
 # if len(study.trials) == 0:
 #     study.enqueue_trial({"lr": 0.02, "alpha": 0.5})
-# study.optimize(objective, n_trials=500)
+# study.optimize(objective, n_trials=10)
 
-# print(rrmse(noiseless_image, noisy_image))
-### NOTE Best result so far for quadratic
-final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=200, lr=0.005, alpha=0.75)
-print(cost)
+loaded_study = optuna.load_study(study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping_armijo", storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping_armijo.db")
+best_trial = loaded_study.best_trial.params
+print("Best trial:")
+trial = loaded_study.best_trial
+print(f"  Value: {trial.value}")
+print("  Params: ")
+for key, value in trial.params.items():
+    print(f"    {key}: {value}")    
+dict_orig = trial.params
+while True:
+    study = optuna.create_study(direction="minimize", study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping_armijo", load_if_exists=True, storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping_armijo.db")
+    study.enqueue_trial(dict_orig)
+    study.optimize(objective, n_trials=1)
+    loaded_study = optuna.load_study(study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping_armijo", storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping_armijo.db")
+    best_trial = loaded_study.best_trial.params
+    lr = best_trial["lr"]
+    alpha = best_trial["alpha"]
+    try:
+        test_num_iterations = best_trial["num_iterations"]  
+    except:
+        test_num_iterations = 100
+    # gamma = best_trial["gamma"]
+
+    final_image, _ = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=test_num_iterations, lr=lr, alpha=alpha)
+    rrmse_orig = rrmse(noiseless_image, final_image)
+    min_rrmse_new, argmin_rrmse_new = float('inf'), None
+    for key, value in best_trial.items():
+        for new_value in [0.8*value, 1.2*value]:
+            temp_params = best_trial.copy()
+            temp_params[key] = new_value
+            print(f"Testing {key}={new_value}")
+            if key == "lr":
+                temp_lr = new_value
+            else:
+                temp_lr = lr
+            if key == "alpha":
+                temp_alpha = new_value
+            else:
+                temp_alpha = alpha
+            if key == "num_iterations":
+                temp_num_iterations = int(new_value)
+            else:              
+                temp_num_iterations = test_num_iterations
+            temp_final_image, _ = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=temp_num_iterations, lr=temp_lr, alpha=temp_alpha)
+            temp_rrmse = rrmse(noiseless_image, temp_final_image)
+            if temp_rrmse < min_rrmse_new:
+                min_rrmse_new = temp_rrmse
+                argmin_rrmse_new = temp_params
+    if min_rrmse_new + 1e-4 < rrmse_orig:
+        dict_orig = argmin_rrmse_new
+        print(f"Found better hyperparameters: {argmin_rrmse_new} with RRMSE: {min_rrmse_new:.12f}")
+    else:        
+        print("No better hyperparameters found, stopping.")
+        break    
+
+loaded_study = optuna.load_study(study_name="MRF_Denoising_Optuna_Study_quadratic_with_diff_stopping_armijo", storage="sqlite:///mrf_denoising_optuna_study_quadratic_with_diff_stopping_armijo.db")
+best_trial = loaded_study.best_trial.params
+print("Best trial:")
+trial = loaded_study.best_trial
+print(f"  Value: {trial.value}")
+print("  Params: ")
+for key, value in trial.params.items():
+    print(f"    {key}: {value}")
+
+lr = best_trial["lr"]
+alpha = best_trial["alpha"]
+try:    test_num_iterations = best_trial["num_iterations"]  
+except:    test_num_iterations = 100
+log_posteriors = []
+final_image, cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=test_num_iterations, lr=lr, alpha=alpha)
 
 plt.plot(log_posteriors)
-plt.title('Log Posterior over Iterations (Quadratic Prior)')
+# plt.title('Log Posterior over Iterations (Quadratic Prior)')
 plt.xlabel('Iteration')
-plt.savefig('log_posterior_quadratic_prior', bbox_inches='tight', pad_inches=0)
+plt.ylabel('Log Posterior')
+plt.savefig('log_posterior_quadratic_prior_left_for_more_iters', bbox_inches='tight', pad_inches=0)
+plt.imshow(final_image, cmap='jet')
+# plt.title('Denoised Image with Quadratic Prior (alpha=0.33)')
+plt.axis('off')
+plt.savefig('denoised_image_quadratic_prior_alpha_0.33.png', bbox_inches='tight', pad_inches=0)
 
-for param, value in zip(['num_iterations', 'lr', 'alpha'], [200, 0.005, 0.75]):
-    print(f"{param}: {value}")
-    for new_value in [value*0.8, value*1.2]:
-        if param == 'num_iterations':
-            test_num_iterations = int(new_value)
-            test_lr = 0.005
-            test_alpha = 0.75
-        elif param == 'lr':
-            test_num_iterations = 200
-            test_lr = new_value
-            test_alpha = 0.75
+for key, value in best_trial.items():
+    for new_value in [0.8*value, 1.2*value]:
+        temp_params = best_trial.copy()
+        temp_params[key] = new_value
+        print(f"Testing {key}={new_value}")
+        if key == "lr":
+            temp_lr = new_value
         else:
-            test_num_iterations = 200
-            test_lr = 0.005
-            test_alpha = new_value
-        test_image, test_cost = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=test_num_iterations, lr=test_lr, alpha=test_alpha)
-        print(f"    Testing {param}={new_value}: RRMSE={test_cost}")
-# plt.imshow(final_image, cmap='jet')
-# plt.axis('off')
-# plt.savefig("denoised_image_quadratic.png", bbox_inches='tight', pad_inches=0)
+            temp_lr = lr
+        if key == "alpha":
+            temp_alpha = new_value
+        else:
+            temp_alpha = alpha
+        if key == "num_iterations":
+            temp_num_iterations = int(new_value)
+        else:              
+            temp_num_iterations = test_num_iterations
+        temp_final_image, _ = denoise_image(noisy_image, prior_type=MRFPriorType.QUADRATIC, noise_prior_type=NoisePriorType.GAUSSIAN, num_iterations=temp_num_iterations, lr=temp_lr, alpha=temp_alpha)
+        print(f"RRMSE after denoising with {key} = {new_value}: {rrmse(noiseless_image, temp_final_image):.12f}")

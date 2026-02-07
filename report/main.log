@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.9.13)  7 FEB 2026 00:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.9.13)  7 FEB 2026 06:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -822,267 +822,348 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring OFF on input line 54.
-(./main.out) (./main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 57.
- (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 57.
  (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (./main.toc)
+)
+No file main.toc.
 \tf@toc=\write6
 \openout6 = `main.toc'.
 
- [1
+[1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-Overfull \hbox (53.32648pt too wide) in paragraph at lines 81--87
-\OT1/cmr/m/n/10 For Dis-con-ti-nu-ity Adap-tive MRF Prior, the op-ti-mal hy-per-pa-ram-e-ters were found to be: lr: 0.15519477595362988,
+Overfull \hbox (22.04863pt too wide) in paragraph at lines 163--164
+\OT1/cmr/m/n/10 For Quadratic MRF Prior, the op-ti-mal hy-per-pa-ram-e-ters were found to be: lr: 0.09108311865894055,
  []
 
-
-Overfull \hbox (51.77095pt too wide) in paragraph at lines 98--100
-\OT1/cmr/m/n/10 For Quadratic MRF Prior, the op-ti-mal hy-per-pa-ram-e-ters were found to be: lr: 0.01, sigma: 0.10631079610543756,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 111--112
-
- []
-
-[1{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-<../Q2/noiseless_image.png, id=74, 266.6763pt x 282.5757pt>
-File: ../Q2/noiseless_image.png Graphic file (type png)
-<use ../Q2/noiseless_image.png>
-Package pdftex.def Info: ../Q2/noiseless_image.png  used on input line 118.
-(pdftex.def)             Requested size: 120.90692pt x 128.11508pt.
-<../Q2/noisy_image.png, id=76, 266.6763pt x 282.5757pt>
-File: ../Q2/noisy_image.png Graphic file (type png)
-<use ../Q2/noisy_image.png>
-Package pdftex.def Info: ../Q2/noisy_image.png  used on input line 121.
-(pdftex.def)             Requested size: 120.90692pt x 128.11508pt.
-<../Q2/denoised_image_huber_prior.png, id=77, 266.6763pt x 266.6763pt>
-File: ../Q2/denoised_image_huber_prior.png Graphic file (type png)
-<use ../Q2/denoised_image_huber_prior.png>
-Package pdftex.def Info: ../Q2/denoised_image_huber_prior.png  used on input line 124.
+<../Q1/noiseless_image.png, id=16, 266.6763pt x 266.6763pt>
+File: ../Q1/noiseless_image.png Graphic file (type png)
+<use ../Q1/noiseless_image.png>
+Package pdftex.def Info: ../Q1/noiseless_image.png  used on input line 178.
 (pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
-<../Q2/denoised_image_logarithmic_prior.png, id=78, 266.6763pt x 266.6763pt>
-File: ../Q2/denoised_image_logarithmic_prior.png Graphic file (type png)
-<use ../Q2/denoised_image_logarithmic_prior.png>
-Package pdftex.def Info: ../Q2/denoised_image_logarithmic_prior.png  used on input line 127.
+<../Q1/noisy_image.png, id=18, 266.6763pt x 266.6763pt>
+File: ../Q1/noisy_image.png Graphic file (type png)
+<use ../Q1/noisy_image.png>
+Package pdftex.def Info: ../Q1/noisy_image.png  used on input line 181.
+(pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
+<../Q1/denoised_image_huber_prior.png, id=19, 266.6763pt x 266.6763pt>
+File: ../Q1/denoised_image_huber_prior.png Graphic file (type png)
+<use ../Q1/denoised_image_huber_prior.png>
+Package pdftex.def Info: ../Q1/denoised_image_huber_prior.png  used on input line 184.
+(pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
+<../Q1/denoised_image_logarithmic_prior.png, id=20, 266.6763pt x 266.6763pt>
+File: ../Q1/denoised_image_logarithmic_prior.png Graphic file (type png)
+<use ../Q1/denoised_image_logarithmic_prior.png>
+Package pdftex.def Info: ../Q1/denoised_image_logarithmic_prior.png  used on input line 187.
 (pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 127--127
+Underfull \hbox (badness 10000) in paragraph at lines 187--187
 []\OT1/cmr/m/n/9 (d) |De-noised (Dis-con-ti-nu-ity
  []
 
-<../Q2/denoised_image_quadratic_prior.png, id=79, 266.6763pt x 266.6763pt>
-File: ../Q2/denoised_image_quadratic_prior.png Graphic file (type png)
-<use ../Q2/denoised_image_quadratic_prior.png>
-Package pdftex.def Info: ../Q2/denoised_image_quadratic_prior.png  used on input line 130.
+<../Q1/denoised_image_quadratic_prior.png, id=21, 266.6763pt x 266.6763pt>
+File: ../Q1/denoised_image_quadratic_prior.png Graphic file (type png)
+<use ../Q1/denoised_image_quadratic_prior.png>
+Package pdftex.def Info: ../Q1/denoised_image_quadratic_prior.png  used on input line 190.
 (pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
-<../Q2/log_posterior_huber_prior.png, id=80, 462.528pt x 346.896pt>
-File: ../Q2/log_posterior_huber_prior.png Graphic file (type png)
-<use ../Q2/log_posterior_huber_prior.png>
-Package pdftex.def Info: ../Q2/log_posterior_huber_prior.png  used on input line 140.
+[1{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+<../Q1/log_posterior_huber_prior.png, id=34, 462.528pt x 346.896pt>
+File: ../Q1/log_posterior_huber_prior.png Graphic file (type png)
+<use ../Q1/log_posterior_huber_prior.png>
+Package pdftex.def Info: ../Q1/log_posterior_huber_prior.png  used on input line 200.
 (pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
-<../Q2/log_posterior_logarithmic_prior.png, id=81, 462.528pt x 346.896pt>
-File: ../Q2/log_posterior_logarithmic_prior.png Graphic file (type png)
-<use ../Q2/log_posterior_logarithmic_prior.png>
-Package pdftex.def Info: ../Q2/log_posterior_logarithmic_prior.png  used on input line 143.
+<../Q1/log_posterior_logarithmic_prior.png, id=35, 462.528pt x 346.896pt>
+File: ../Q1/log_posterior_logarithmic_prior.png Graphic file (type png)
+<use ../Q1/log_posterior_logarithmic_prior.png>
+Package pdftex.def Info: ../Q1/log_posterior_logarithmic_prior.png  used on input line 203.
 (pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 143--143
+Underfull \hbox (badness 10000) in paragraph at lines 203--203
 []\OT1/cmr/m/n/9 (b) |Dis-con-ti-nu-ity Adap-tive
  []
 
-<../Q2/log_posterior_quadratic_prior.png, id=82, 462.528pt x 346.896pt>
+<../Q1/log_posterior_quadratic_prior.png, id=36, 462.528pt x 346.896pt>
+File: ../Q1/log_posterior_quadratic_prior.png Graphic file (type png)
+<use ../Q1/log_posterior_quadratic_prior.png>
+Package pdftex.def Info: ../Q1/log_posterior_quadratic_prior.png  used on input line 206.
+(pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
+
+Overfull \hbox (5.38191pt too wide) in paragraph at lines 213--218
+\OT1/cmr/m/n/10 For Hu-ber MRF Prior, the op-ti-mal hy-per-pa-ram-e-ters were found to be: lr: 0.18201958194439913,
+ []
+
+[2 <../Q1/noiseless_image.png> <../Q1/noisy_image.png> <../Q1/denoised_image_huber_prior.png> <../Q1/denoised_image_logarithmic_prior.png> <../Q1/denoised_image_quadratic_prior.png> <../Q1/log_posterior_huber_prior.png> <../Q1/log_posterior_logarithmic_prior.png> <../Q1/log_posterior_quadratic_prior.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 260--261
+
+ []
+
+<../Q2/noiseless_image.png, id=54, 266.6763pt x 282.5757pt>
+File: ../Q2/noiseless_image.png Graphic file (type png)
+<use ../Q2/noiseless_image.png>
+Package pdftex.def Info: ../Q2/noiseless_image.png  used on input line 267.
+(pdftex.def)             Requested size: 120.90692pt x 128.11508pt.
+<../Q2/noisy_image.png, id=55, 266.6763pt x 282.5757pt>
+File: ../Q2/noisy_image.png Graphic file (type png)
+<use ../Q2/noisy_image.png>
+Package pdftex.def Info: ../Q2/noisy_image.png  used on input line 270.
+(pdftex.def)             Requested size: 120.90692pt x 128.11508pt.
+<../Q2/denoised_image_huber_prior.png, id=56, 266.6763pt x 266.6763pt>
+File: ../Q2/denoised_image_huber_prior.png Graphic file (type png)
+<use ../Q2/denoised_image_huber_prior.png>
+Package pdftex.def Info: ../Q2/denoised_image_huber_prior.png  used on input line 273.
+(pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
+<../Q2/denoised_image_logarithmic_prior.png, id=57, 266.6763pt x 266.6763pt>
+File: ../Q2/denoised_image_logarithmic_prior.png Graphic file (type png)
+<use ../Q2/denoised_image_logarithmic_prior.png>
+Package pdftex.def Info: ../Q2/denoised_image_logarithmic_prior.png  used on input line 276.
+(pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 276--276
+[]\OT1/cmr/m/n/9 (d) |De-noised (Dis-con-ti-nu-ity
+ []
+
+<../Q2/denoised_image_quadratic_prior.png, id=58, 266.6763pt x 266.6763pt>
+File: ../Q2/denoised_image_quadratic_prior.png Graphic file (type png)
+<use ../Q2/denoised_image_quadratic_prior.png>
+Package pdftex.def Info: ../Q2/denoised_image_quadratic_prior.png  used on input line 279.
+(pdftex.def)             Requested size: 120.90692pt x 120.90657pt.
+[3]
+<../Q2/log_posterior_huber_prior.png, id=63, 462.528pt x 346.896pt>
+File: ../Q2/log_posterior_huber_prior.png Graphic file (type png)
+<use ../Q2/log_posterior_huber_prior.png>
+Package pdftex.def Info: ../Q2/log_posterior_huber_prior.png  used on input line 289.
+(pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
+<../Q2/log_posterior_logarithmic_prior.png, id=64, 462.528pt x 346.896pt>
+File: ../Q2/log_posterior_logarithmic_prior.png Graphic file (type png)
+<use ../Q2/log_posterior_logarithmic_prior.png>
+Package pdftex.def Info: ../Q2/log_posterior_logarithmic_prior.png  used on input line 292.
+(pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--292
+[]\OT1/cmr/m/n/9 (b) |Dis-con-ti-nu-ity Adap-tive
+ []
+
+<../Q2/log_posterior_quadratic_prior.png, id=65, 462.528pt x 346.896pt>
 File: ../Q2/log_posterior_quadratic_prior.png Graphic file (type png)
 <use ../Q2/log_posterior_quadratic_prior.png>
-Package pdftex.def Info: ../Q2/log_posterior_quadratic_prior.png  used on input line 146.
+Package pdftex.def Info: ../Q2/log_posterior_quadratic_prior.png  used on input line 295.
 (pdftex.def)             Requested size: 120.90692pt x 90.6778pt.
-[2 <../Q2/noiseless_image.png> <../Q2/noisy_image.png> <../Q2/denoised_image_huber_prior.png> <../Q2/denoised_image_logarithmic_prior.png> <../Q2/denoised_image_quadratic_prior.png> <../Q2/log_posterior_huber_prior.png> <../Q2/log_posterior_logarithmic_prior.png> <../Q2/log_posterior_quadratic_prior.png>]
-<../Q3/noiseless_image.png, id=98, 198.7425pt x 266.6763pt>
+<../Q3/noiseless_image.png, id=66, 198.7425pt x 266.6763pt>
 File: ../Q3/noiseless_image.png Graphic file (type png)
 <use ../Q3/noiseless_image.png>
-Package pdftex.def Info: ../Q3/noiseless_image.png  used on input line 168.
-(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
-<../Q3/noisy_image.png, id=99, 198.7425pt x 266.6763pt>
+Package pdftex.def Info: ../Q3/noiseless_image.png  used on input line 304.
+(pdftex.def)             Requested size: 215.90616pt x 289.71515pt.
+[4 <../Q2/noiseless_image.png> <../Q2/noisy_image.png> <../Q2/denoised_image_huber_prior.png> <../Q2/denoised_image_logarithmic_prior.png> <../Q2/denoised_image_quadratic_prior.png> <../Q2/log_posterior_huber_prior.png> <../Q2/log_posterior_logarithmic_prior.png> <../Q2/log_posterior_quadratic_prior.png>]
+<../Q3/noisy_image.png, id=83, 198.7425pt x 266.6763pt>
 File: ../Q3/noisy_image.png Graphic file (type png)
 <use ../Q3/noisy_image.png>
-Package pdftex.def Info: ../Q3/noisy_image.png  used on input line 173.
+Package pdftex.def Info: ../Q3/noisy_image.png  used on input line 310.
 (pdftex.def)             Requested size: 198.742pt x 266.67564pt.
- [3 <../Q3/noiseless_image.png>]
-<../Q3/denoised_image_square_quadratic.png, id=108, 198.7425pt x 266.6763pt>
-File: ../Q3/denoised_image_square_quadratic.png Graphic file (type png)
-<use ../Q3/denoised_image_square_quadratic.png>
-Package pdftex.def Info: ../Q3/denoised_image_square_quadratic.png  used on input line 179.
+<../Q3/denoised_image_quadratic_prior_alpha_0.33.png, id=84, 198.7425pt x 266.6763pt>
+File: ../Q3/denoised_image_quadratic_prior_alpha_0.33.png Graphic file (type png)
+<use ../Q3/denoised_image_quadratic_prior_alpha_0.33.png>
+Package pdftex.def Info: ../Q3/denoised_image_quadratic_prior_alpha_0.33.png  used on input line 316.
 (pdftex.def)             Requested size: 198.742pt x 266.67564pt.
- [4 <../Q3/noisy_image.png>]
-<../Q3/denoised_image_quadratic.png, id=115, 198.7425pt x 266.6763pt>
-File: ../Q3/denoised_image_quadratic.png Graphic file (type png)
-<use ../Q3/denoised_image_quadratic.png>
-Package pdftex.def Info: ../Q3/denoised_image_quadratic.png  used on input line 195.
-(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
- [5 <../Q3/denoised_image_square_quadratic.png>]
-Overfull \hbox (4.89966pt too wide) in paragraph at lines 198--199
-[]\OT1/cmr/m/n/10 The hy-per-pa-ram-e-ters used for Quadratic prior were: num[]iterations=200, lr=0.005, 1-alpha=0.75.
+ [5 <../Q3/noiseless_image.png> <../Q3/noisy_image.png>]
+Overfull \hbox (53.87201pt too wide) in paragraph at lines 319--320
+[]\OT1/cmr/m/n/10 The hy-per-pa-ram-e-ters used for Square Quadratic prior were: num[]iterations=63, lr=0.004194282736081958,
  []
 
-<../Q3/denoised_image_l1_prior_alpha_0.33.png, id=122, 198.7425pt x 266.6763pt>
+File: ../Q3/denoised_image_quadratic_prior_alpha_0.33.png Graphic file (type png)
+<use ../Q3/denoised_image_quadratic_prior_alpha_0.33.png>
+Package pdftex.def Info: ../Q3/denoised_image_quadratic_prior_alpha_0.33.png  used on input line 331.
+(pdftex.def)             Requested size: 198.742pt x 266.67564pt.
+[6 <../Q3/denoised_image_quadratic_prior_alpha_0.33.png>]
+Overfull \hbox (59.60545pt too wide) in paragraph at lines 334--335
+[]\OT1/cmr/m/n/10 The hy-per-pa-ram-e-ters used for Quadratic prior were: lr=0.01613117452328496, al-pha=0.01689214443618484.
+ []
+
+<../Q3/denoised_image_l1_prior_alpha_0.33.png, id=101, 198.7425pt x 266.6763pt>
 File: ../Q3/denoised_image_l1_prior_alpha_0.33.png Graphic file (type png)
 <use ../Q3/denoised_image_l1_prior_alpha_0.33.png>
-Package pdftex.def Info: ../Q3/denoised_image_l1_prior_alpha_0.33.png  used on input line 211.
+Package pdftex.def Info: ../Q3/denoised_image_l1_prior_alpha_0.33.png  used on input line 344.
 (pdftex.def)             Requested size: 198.742pt x 266.67564pt.
-[6 <../Q3/denoised_image_quadratic.png>]
-<../Q3/log_posterior_square_quadratic_prior.png, id=130, 419.166pt x 314.3745pt>
-File: ../Q3/log_posterior_square_quadratic_prior.png Graphic file (type png)
-<use ../Q3/log_posterior_square_quadratic_prior.png>
-Package pdftex.def Info: ../Q3/log_posterior_square_quadratic_prior.png  used on input line 229.
+[7]
+<../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png, id=107, 419.166pt x 314.3745pt>
+File: ../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png Graphic file (type png)
+<use ../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png>
+Package pdftex.def Info: ../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png  used on input line 361.
 (pdftex.def)             Requested size: 172.72229pt x 129.54196pt.
-<../Q3/log_posterior_quadratic_prior.png, id=131, 409.7709pt x 314.3745pt>
-File: ../Q3/log_posterior_quadratic_prior.png Graphic file (type png)
-<use ../Q3/log_posterior_quadratic_prior.png>
-Package pdftex.def Info: ../Q3/log_posterior_quadratic_prior.png  used on input line 235.
-(pdftex.def)             Requested size: 172.72229pt x 132.51128pt.
- [7 <../Q3/denoised_image_l1_prior_alpha_0.33.png>]
-<../Q3/log_posterior_l1_prior.png, id=138, 425.6703pt x 314.3745pt>
-File: ../Q3/log_posterior_l1_prior.png Graphic file (type png)
-<use ../Q3/log_posterior_l1_prior.png>
-Package pdftex.def Info: ../Q3/log_posterior_l1_prior.png  used on input line 240.
-(pdftex.def)             Requested size: 151.13693pt x 111.62051pt.
-<../Q3/log_posterior_l1_prior_left_for_more_iters.png, id=139, 425.6703pt x 314.3745pt>
+<../Q3/log_posterior_quadratic_prior_left_for_more_iters.png, id=108, 425.6703pt x 297.7524pt>
+File: ../Q3/log_posterior_quadratic_prior_left_for_more_iters.png Graphic file (type png)
+<use ../Q3/log_posterior_quadratic_prior_left_for_more_iters.png>
+Package pdftex.def Info: ../Q3/log_posterior_quadratic_prior_left_for_more_iters.png  used on input line 367.
+(pdftex.def)             Requested size: 172.72229pt x 120.82076pt.
+ [8 <../Q3/denoised_image_l1_prior_alpha_0.33.png>]
+<../Q3/log_posterior_l1_prior_left_for_more_iters.png, id=115, 419.166pt x 297.7524pt>
 File: ../Q3/log_posterior_l1_prior_left_for_more_iters.png Graphic file (type png)
 <use ../Q3/log_posterior_l1_prior_left_for_more_iters.png>
-Package pdftex.def Info: ../Q3/log_posterior_l1_prior_left_for_more_iters.png  used on input line 245.
-(pdftex.def)             Requested size: 86.36115pt x 63.7804pt.
+Package pdftex.def Info: ../Q3/log_posterior_l1_prior_left_for_more_iters.png  used on input line 372.
+(pdftex.def)             Requested size: 151.13693pt x 107.35887pt.
 
 
-LaTeX Warning: Empty bibliography on input line 248.
+LaTeX Warning: Empty bibliography on input line 375.
 
-[8 <../Q3/log_posterior_square_quadratic_prior.png> <../Q3/log_posterior_quadratic_prior.png> <../Q3/log_posterior_l1_prior.png> <../Q3/log_posterior_l1_prior_left_for_more_iters.png>]
-<../Q4/dictionary_atoms_orig_lambda0.1.png, id=152, 447.3513pt x 445.1832pt>
+[9 <../Q3/log_posterior_square_quadratic_prior_left_for_more_iters.png> <../Q3/log_posterior_quadratic_prior_left_for_more_iters.png> <../Q3/log_posterior_l1_prior_left_for_more_iters.png>]
+<../Q4/dictionary_atoms_orig_lambda0.1.png, id=129, 447.3513pt x 445.1832pt>
 File: ../Q4/dictionary_atoms_orig_lambda0.1.png Graphic file (type png)
 <use ../Q4/dictionary_atoms_orig_lambda0.1.png>
-Package pdftex.def Info: ../Q4/dictionary_atoms_orig_lambda0.1.png  used on input line 258.
+Package pdftex.def Info: ../Q4/dictionary_atoms_orig_lambda0.1.png  used on input line 385.
 (pdftex.def)             Requested size: 172.72229pt x 171.88176pt.
-<../Q4/dictionary_atoms_p0.8_lambda0.1.png, id=153, 447.3513pt x 445.1832pt>
+<../Q4/dictionary_atoms_p0.8_lambda0.1.png, id=130, 447.3513pt x 445.1832pt>
 File: ../Q4/dictionary_atoms_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/dictionary_atoms_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/dictionary_atoms_p0.8_lambda0.1.png  used on input line 266.
+Package pdftex.def Info: ../Q4/dictionary_atoms_p0.8_lambda0.1.png  used on input line 393.
 (pdftex.def)             Requested size: 194.31422pt x 193.37462pt.
-<../Q4/dictionary_atoms_p1.2_lambda0.1.png, id=154, 447.3513pt x 445.1832pt>
+<../Q4/dictionary_atoms_p1.2_lambda0.1.png, id=131, 447.3513pt x 445.1832pt>
 File: ../Q4/dictionary_atoms_p1.2_lambda0.1.png Graphic file (type png)
 <use ../Q4/dictionary_atoms_p1.2_lambda0.1.png>
-Package pdftex.def Info: ../Q4/dictionary_atoms_p1.2_lambda0.1.png  used on input line 272.
+Package pdftex.def Info: ../Q4/dictionary_atoms_p1.2_lambda0.1.png  used on input line 399.
 (pdftex.def)             Requested size: 194.31422pt x 193.37462pt.
-<../Q4/dictionary_atoms_p1.6_lambda0.1.png, id=155, 447.3513pt x 445.1832pt>
+<../Q4/dictionary_atoms_p1.6_lambda0.1.png, id=132, 447.3513pt x 445.1832pt>
 File: ../Q4/dictionary_atoms_p1.6_lambda0.1.png Graphic file (type png)
 <use ../Q4/dictionary_atoms_p1.6_lambda0.1.png>
-Package pdftex.def Info: ../Q4/dictionary_atoms_p1.6_lambda0.1.png  used on input line 280.
+Package pdftex.def Info: ../Q4/dictionary_atoms_p1.6_lambda0.1.png  used on input line 407.
 (pdftex.def)             Requested size: 194.31422pt x 193.37462pt.
-<../Q4/dictionary_atoms_p2.0_lambda0.1.png, id=156, 447.3513pt x 445.1832pt>
+<../Q4/dictionary_atoms_p2.0_lambda0.1.png, id=133, 447.3513pt x 445.1832pt>
 File: ../Q4/dictionary_atoms_p2.0_lambda0.1.png Graphic file (type png)
 <use ../Q4/dictionary_atoms_p2.0_lambda0.1.png>
-Package pdftex.def Info: ../Q4/dictionary_atoms_p2.0_lambda0.1.png  used on input line 286.
+Package pdftex.def Info: ../Q4/dictionary_atoms_p2.0_lambda0.1.png  used on input line 413.
 (pdftex.def)             Requested size: 194.31422pt x 193.37462pt.
- [9 <../Q4/dictionary_atoms_orig_lambda0.1.png>]
-<../Q4/reconstruction_error_p0.8_lambda0.1.png, id=163, 462.528pt x 346.896pt>
+ [10 <../Q4/dictionary_atoms_orig_lambda0.1.png>]
+<../Q4/reconstruction_error_p0.8_lambda0.1.png, id=141, 462.528pt x 346.896pt>
 File: ../Q4/reconstruction_error_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/reconstruction_error_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/reconstruction_error_p0.8_lambda0.1.png  used on input line 298.
+Package pdftex.def Info: ../Q4/reconstruction_error_p0.8_lambda0.1.png  used on input line 425.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/reconstruction_error_p1.2_lambda0.1.png, id=164, 462.528pt x 346.896pt>
+<../Q4/reconstruction_error_p1.2_lambda0.1.png, id=142, 462.528pt x 346.896pt>
 File: ../Q4/reconstruction_error_p1.2_lambda0.1.png Graphic file (type png)
 <use ../Q4/reconstruction_error_p1.2_lambda0.1.png>
-Package pdftex.def Info: ../Q4/reconstruction_error_p1.2_lambda0.1.png  used on input line 304.
+Package pdftex.def Info: ../Q4/reconstruction_error_p1.2_lambda0.1.png  used on input line 431.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/reconstruction_error_p1.6_lambda0.1.png, id=165, 462.528pt x 346.896pt>
+<../Q4/reconstruction_error_p1.6_lambda0.1.png, id=143, 462.528pt x 346.896pt>
 File: ../Q4/reconstruction_error_p1.6_lambda0.1.png Graphic file (type png)
 <use ../Q4/reconstruction_error_p1.6_lambda0.1.png>
-Package pdftex.def Info: ../Q4/reconstruction_error_p1.6_lambda0.1.png  used on input line 312.
+Package pdftex.def Info: ../Q4/reconstruction_error_p1.6_lambda0.1.png  used on input line 439.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/reconstruction_error_p2.0_lambda0.1.png, id=166, 462.528pt x 346.896pt>
+<../Q4/reconstruction_error_p2.0_lambda0.1.png, id=144, 462.528pt x 346.896pt>
 File: ../Q4/reconstruction_error_p2.0_lambda0.1.png Graphic file (type png)
 <use ../Q4/reconstruction_error_p2.0_lambda0.1.png>
-Package pdftex.def Info: ../Q4/reconstruction_error_p2.0_lambda0.1.png  used on input line 318.
+Package pdftex.def Info: ../Q4/reconstruction_error_p2.0_lambda0.1.png  used on input line 445.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png, id=167, 462.528pt x 346.896pt>
+<../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png, id=145, 462.528pt x 346.896pt>
 File: ../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png  used on input line 329.
+Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png  used on input line 456.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png, id=168, 462.528pt x 346.896pt>
+<../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png, id=146, 462.528pt x 346.896pt>
 File: ../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png Graphic file (type png)
 <use ../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png>
-Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png  used on input line 335.
+Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png  used on input line 462.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png, id=169, 462.528pt x 346.896pt>
+<../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png, id=147, 462.528pt x 346.896pt>
 File: ../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png Graphic file (type png)
 <use ../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png>
-Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png  used on input line 343.
+Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png  used on input line 470.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png, id=170, 462.528pt x 346.896pt>
+<../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png, id=148, 462.528pt x 346.896pt>
 File: ../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png Graphic file (type png)
 <use ../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png>
-Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png  used on input line 349.
+Package pdftex.def Info: ../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png  used on input line 476.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
- [10 <../Q4/dictionary_atoms_p0.8_lambda0.1.png> <../Q4/dictionary_atoms_p1.2_lambda0.1.png> <../Q4/dictionary_atoms_p1.6_lambda0.1.png> <../Q4/dictionary_atoms_p2.0_lambda0.1.png>] [11 <../Q4/reconstruction_error_p0.8_lambda0.1.png> <../Q4/reconstruction_error_p1.2_lambda0.1.png> <../Q4/reconstruction_error_p1.6_lambda0.1.png> <../Q4/reconstruction_error_p2.0_lambda0.1.png>]
-<../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png, id=191, 462.528pt x 346.896pt>
+ [11 <../Q4/dictionary_atoms_p0.8_lambda0.1.png> <../Q4/dictionary_atoms_p1.2_lambda0.1.png> <../Q4/dictionary_atoms_p1.6_lambda0.1.png> <../Q4/dictionary_atoms_p2.0_lambda0.1.png>] [12 <../Q4/reconstruction_error_p0.8_lambda0.1.png> <../Q4/reconstruction_error_p1.2_lambda0.1.png> <../Q4/reconstruction_error_p1.6_lambda0.1.png> <../Q4/reconstruction_error_p2.0_lambda0.1.png>]
+<../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png, id=170, 462.528pt x 346.896pt>
 File: ../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png  used on input line 366.
+Package pdftex.def Info: ../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png  used on input line 493.
 (pdftex.def)             Requested size: 194.31422pt x 145.73766pt.
-<../Q4/noisy_image_p0.8_lambda0.1.png, id=192, 266.6763pt x 266.6763pt>
+<../Q4/noisy_image_p0.8_lambda0.1.png, id=171, 266.6763pt x 266.6763pt>
 File: ../Q4/noisy_image_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/noisy_image_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/noisy_image_p0.8_lambda0.1.png  used on input line 372.
+Package pdftex.def Info: ../Q4/noisy_image_p0.8_lambda0.1.png  used on input line 499.
 (pdftex.def)             Requested size: 194.31422pt x 194.314pt.
-<../Q4/reconstructed_noisy_p0.8_lambda0.1.png, id=193, 266.6763pt x 266.6763pt>
+<../Q4/reconstructed_noisy_p0.8_lambda0.1.png, id=172, 266.6763pt x 266.6763pt>
 File: ../Q4/reconstructed_noisy_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/reconstructed_noisy_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/reconstructed_noisy_p0.8_lambda0.1.png  used on input line 380.
+Package pdftex.def Info: ../Q4/reconstructed_noisy_p0.8_lambda0.1.png  used on input line 507.
 (pdftex.def)             Requested size: 194.31422pt x 194.314pt.
-<../Q4/original_image_p0.8_lambda0.1.png, id=194, 266.6763pt x 266.6763pt>
+<../Q4/original_image_p0.8_lambda0.1.png, id=173, 266.6763pt x 266.6763pt>
 File: ../Q4/original_image_p0.8_lambda0.1.png Graphic file (type png)
 <use ../Q4/original_image_p0.8_lambda0.1.png>
-Package pdftex.def Info: ../Q4/original_image_p0.8_lambda0.1.png  used on input line 386.
+Package pdftex.def Info: ../Q4/original_image_p0.8_lambda0.1.png  used on input line 513.
 (pdftex.def)             Requested size: 194.31422pt x 194.314pt.
- [12 <../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 392--393
+ [13 <../Q4/sparse_coefficients_histogram_p0.8_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p1.2_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p1.6_lambda0.1.png> <../Q4/sparse_coefficients_histogram_p2.0_lambda0.1.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 519--520
 
  []
 
-[13 <../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png> <../Q4/noisy_image_p0.8_lambda0.1.png> <../Q4/reconstructed_noisy_p0.8_lambda0.1.png> <../Q4/original_image_p0.8_lambda0.1.png>] (./main.aux)
+[14 <../Q4/coefficient_reconstruction_error_p0.8_lambda0.1.png> <../Q4/noisy_image_p0.8_lambda0.1.png> <../Q4/reconstructed_noisy_p0.8_lambda0.1.png> <../Q4/original_image_p0.8_lambda0.1.png>]
+
+/home/aditya/Aditya/IIT Bombay/Sem 6/MIC/assignmentImageDenoising/report/main.tex:520: LaTeX Error: \begin{enumerate} on input line 66 ended by \end{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.520 \end{document}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+(./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: B11787ECB4657502C77C14C8A2535A1B;1447.
+
+
+LaTeX Warning: There were undefined references.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  E638561917A573C3535DE700BCE8DA52;1538.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
- ) 
+ )
+(\end occurred inside a group at level 1)
+
+### semi simple group (level 1) entered at line 66 (\begingroup)
+### bottom level 
 Here is how much of TeX's memory you used:
- 31834 strings out of 474222
- 643155 string characters out of 5748733
- 1936975 words of memory out of 5000000
- 53626 multiletter control sequences out of 15000+600000
- 568165 words of font info for 75 fonts, out of 8000000 for 9000
+ 31860 strings out of 474222
+ 645043 string characters out of 5748733
+ 1938975 words of memory out of 5000000
+ 53654 multiletter control sequences out of 15000+600000
+ 568511 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,14n,93p,976b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (14 pages, 2959811 bytes).
+ 84i,14n,93p,944b,803s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on main.pdf (15 pages, 3106469 bytes).
 PDF statistics:
- 292 PDF objects out of 1000 (max. 8388607)
- 178 compressed objects within 2 object streams
- 44 named destinations out of 1000 (max. 500000)
- 263 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 274 PDF objects out of 1000 (max. 8388607)
+ 145 compressed objects within 2 object streams
+ 47 named destinations out of 1000 (max. 500000)
+ 213 words of extra memory for PDF output out of 10000 (max. 10000000)
 
